@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7EBDD;
+  --color-ivory: #FFF8F0;
+  --color-beige: #EBD3B8;
+  --color-gold: #C99752;
+  --color-gold-light: #D8AE70;
+  --color-cocoa: #70432D;
+  --color-chocolate: #452514;
+  --color-espresso: #28150E;
+  --color-ink: #38251B;
+  --color-muted: #947963;
+
+  --font-persian: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --velora-cream: #F7EBDD;
+  --velora-ivory: #FFF8F0;
+  --velora-beige: #EBD3B8;
+  --velora-gold: #C99752;
+  --velora-gold-light: #D8AE70;
+  --velora-cocoa: #70432D;
+  --velora-chocolate: #452514;
+  --velora-espresso: #28150E;
+  --velora-ink: #38251B;
+  --velora-muted: #947963;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--velora-cream);
+  color: var(--velora-ink);
+  overflow-x: clip;
+  line-height: 1.7;
+}
+
+/* Persian RTL Typography Discipline */
+html[dir="rtl"] body,
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-persian);
+}
+
+html[dir="ltr"] body {
+  font-family: var(--font-sans);
+}
+
+html[dir="ltr"] .font-editorial {
+  font-family: var(--font-display);
+}
+
+html[dir="rtl"] .font-editorial {
+  font-family: var(--font-persian);
+}
+
+.font-serif-brand {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury Gold Shimmer Button Accent */
+@keyframes velora-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 248, 240, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-150%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-gold-shimmer:hover::after {
+  transform: translateX(250%);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7EBDD;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C99752;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #70432D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-gold-shimmer::after {
+    display: none;
+  }
+}

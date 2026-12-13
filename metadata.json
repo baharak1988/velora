@@ -1,0 +1,6 @@
+{
+  "name": "VELORA — A Taste of Elegance",
+  "description": "Luxury lifestyle boutique specializing in artisanal chocolates, specialty coffee, Iranian souvenirs, and curated gift collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
