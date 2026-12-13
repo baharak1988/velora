@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تماس با ولورا | VELORA Concierge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body data-page="contact">
+    <header id="site-header" class="site-header"></header>
+
+    <main style="padding-block:2.5rem 4rem;">
+      <div class="container">
+        <div class="breadcrumbs">
+          <a href="index.html" data-i18n-fa="خانه" data-i18n-en="Home">خانه</a>
+          <span>/</span>
+          <span data-i18n-fa="تماس با ما" data-i18n-en="Contact Us">تماس با ما</span>
+        </div>
+
+        <div style="margin-top:1.5rem;max-width:40rem;margin-inline:auto;text-align:center;">
+          <p style="margin:0 0 0.45rem;font-size:0.78rem;font-weight:700;color:#C99752;" data-i18n-fa="ارتباط مستقیم با بوتیک ولورا" data-i18n-en="VELORA Boutique Concierge">ارتباط مستقیم با بوتیک ولورا</p>
+          <h1 class="font-editorial" style="margin:0;font-size:clamp(2rem,4.5vw,3rem);font-weight:800;color:#38251B;" data-i18n-fa="تماس با ولورا" data-i18n-en="Get in Touch">تماس با ولورا</h1>
+          <p style="margin:0.75rem 0 0;font-size:0.95rem;color:#70432D;line-height:1.8;" data-i18n-fa="برای مشاوره انتخاب هدیه، سفارش‌های سازمانی و پیگیری مرسوله‌ها، همکاران ما با اشتیاق پاسخگوی شما هستند." data-i18n-en="Reach out for bespoke gift consultations, corporate orders, or assistance with your order.">
+            برای مشاوره انتخاب هدیه، سفارش‌های سازمانی و پیگیری مرسوله‌ها، همکاران ما با اشتیاق پاسخگوی شما هستند.
+          </p>
+        </div>
+
+        <div style="margin-top:2.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2rem;align-items:start;">
+          <form id="contact-form" novalidate style="background:#FFF8F0;border:1px solid #EBD3B8;border-radius:1.5rem;padding:2rem;display:flex;flex-direction:column;gap:1.1rem;">
+            <h2 style="margin:0;font-size:1.1rem;font-weight:700;color:#38251B;" data-i18n-fa="ارسال پیام یا مشاوره سفارش" data-i18n-en="Send Us a Message">ارسال پیام یا مشاوره سفارش</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.85rem;">
+              <div>
+                <label style="display:block;font-size:0.75rem;color:#70432D;margin-bottom:0.35rem;" data-i18n-fa="نام و نام خانوادگی *" data-i18n-en="Full Name *">نام و نام خانوادگی *</label>
+                <input id="c-name" type="text" class="velora-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:0.75rem;color:#70432D;margin-bottom:0.35rem;" data-i18n-fa="ایمیل *" data-i18n-en="Email *">ایمیل *</label>
+                <input id="c-email" type="email" dir="ltr" class="velora-input" />
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:0.75rem;color:#70432D;margin-bottom:0.35rem;" data-i18n-fa="موضوع" data-i18n-en="Subject">موضوع</label>
+              <input id="c-subject" type="text" class="velora-input" data-ph-fa="مثلاً: سفارش هدیه سازمانی" data-ph-en="e.g., Corporate Gifting" placeholder="مثلاً: سفارش هدیه سازمانی" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.75rem;color:#70432D;margin-bottom:0.35rem;" data-i18n-fa="پیام شما *" data-i18n-en="Message *">پیام شما *</label>
+              <textarea id="c-msg" rows="4" class="velora-textarea"></textarea>
+            </div>
+            <p id="c-err" class="hidden" style="margin:0;font-size:0.78rem;color:#8B2E2E;font-weight:600;" data-i18n-fa="لطفاً نام، ایمیل معتبر و پیام خود را وارد کنید." data-i18n-en="Please provide a valid name, email, and message.">لطفاً نام، ایمیل معتبر و پیام خود را وارد کنید.</p>
+            <p id="c-ok" class="hidden" style="margin:0;font-size:0.8rem;color:#2F6F4E;font-weight:700;" data-i18n-fa="✓ پیام شما با موفقیت ثبت شد." data-i18n-en="✓ Your message has been sent.">✓ پیام شما با موفقیت ثبت شد.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button type="submit" class="btn-dark" data-i18n-fa="ارسال پیام" data-i18n-en="Send Message">ارسال پیام</button>
+              <button type="button" id="contact-telegram-btn" class="btn-telegram" data-i18n-fa="ارسال مستقیم در تلگرام" data-i18n-en="Send via Telegram">ارسال مستقیم در تلگرام</button>
+            </div>
+          </form>
+
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div style="background:#28150E;color:#FFF8F0;border:1px solid rgba(201,151,82,0.35);border-radius:1.5rem;padding:2rem;">
+              <h2 style="margin:0 0 1.25rem;font-size:1.1rem;font-weight:700;color:#D8AE70;" data-i18n-fa="نشانی و راه‌های ارتباطی" data-i18n-en="Boutique Information">نشانی و راه‌های ارتباطی</h2>
+              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem;font-size:0.86rem;color:#EBD3B8;">
+                <li><strong style="color:#FFF8F0;display:block;" data-i18n-fa="بوتیک مرکزی تهران" data-i18n-en="Flagship Boutique">بوتیک مرکزی تهران</strong><span data-i18n-fa="تهران، خیابان فرشته، مجتمع بوتیک ولورا، پلاک ۱۸" data-i18n-en="No. 18, Fereshteh Boutique District, Tehran">تهران، خیابان فرشته، مجتمع بوتیک ولورا، پلاک ۱۸</span></li>
+                <li><strong style="color:#FFF8F0;display:block;" data-i18n-fa="تلفن پشتیبانی" data-i18n-en="Telephone">تلفن پشتیبانی</strong><span dir="ltr" class="tabular-nums">021-26204800</span></li>
+                <li><strong style="color:#FFF8F0;display:block;" data-i18n-fa="ایمیل" data-i18n-en="Email">ایمیل</strong><span>concierge@velora-boutique.com</span></li>
+                <li><strong style="color:#FFF8F0;display:block;" data-i18n-fa="ساعات کاری" data-i18n-en="Hours">ساعات کاری</strong><span data-i18n-fa="همه‌روزه ۱۰ الی ۲۱" data-i18n-en="Daily 10:00 AM – 9:00 PM">همه‌روزه ۱۰ الی ۲۱</span></li>
+              </ul>
+            </div>
+
+            <a href="faq.html" style="display:block;background:#FFF8F0;border:1px solid #EBD3B8;border-radius:1.15rem;padding:1.25rem;">
+              <strong style="font-size:0.95rem;color:#38251B;" data-i18n-fa="پاسخ سریع در سوالات متداول" data-i18n-en="Looking for Quick Answers?">پاسخ سریع در سوالات متداول</strong>
+              <p style="margin:0.35rem 0 0;font-size:0.78rem;color:#947963;" data-i18n-fa="شرایط ارسال خنک، بسته‌بندی هدیه و ثبت سفارش تلگرامی را ببینید" data-i18n-en="Explore shipping, gift wrapping & Telegram ordering in our FAQ">شرایط ارسال خنک، بسته‌بندی هدیه و ثبت سفارش تلگرامی را ببینید</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="./assets/js/data.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </body>
+</html>

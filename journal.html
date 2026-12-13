@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مجله و مقالات ولورا | VELORA Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body data-page="journal">
+    <header id="site-header" class="site-header"></header>
+
+    <main style="padding-block:2.5rem 4rem;">
+      <div class="container">
+        <div class="breadcrumbs">
+          <a href="index.html" data-i18n-fa="خانه" data-i18n-en="Home">خانه</a>
+          <span>/</span>
+          <span data-i18n-fa="مجله ولورا" data-i18n-en="Journal">مجله ولورا</span>
+        </div>
+
+        <div style="text-align:center;max-width:40rem;margin-inline:auto;margin-bottom:2.5rem;">
+          <p style="margin:0 0 0.45rem;font-size:0.78rem;font-weight:700;color:#C99752;" data-i18n-fa="یادداشت‌های طعم و سبک زندگی" data-i18n-en="Editorial & Tasting Stories">یادداشت‌های طعم و سبک زندگی</p>
+          <h1 class="font-editorial" style="margin:0;font-size:clamp(2rem,4.5vw,3rem);font-weight:800;color:#38251B;" data-i18n-fa="مجله و مقالات ولورا" data-i18n-en="The VELORA Journal">مجله و مقالات ولورا</h1>
+        </div>
+
+        <div id="journal-grid" class="grid-3"></div>
+      </div>
+    </main>
+
+    <div id="article-modal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div style="background:#FFF8F0;border:1px solid #C99752;border-radius:1.5rem;max-width:44rem;width:100%;max-height:90vh;overflow-y:auto;padding:1.75rem;position:relative;">
+        <button type="button" id="close-article-modal" style="position:sticky;top:0;float:inline-end;border:1px solid #EBD3B8;background:#FFF8F0;color:#38251B;width:2.2rem;height:2.2rem;border-radius:999px;font-weight:700;">✕</button>
+        <div id="article-modal-body"></div>
+      </div>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script src="./assets/js/data.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </body>
+</html>

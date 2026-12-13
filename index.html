@@ -21,9 +21,245 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
-  <body class="bg-[#F7EBDD] text-[#38251B] antialiased selection:bg-[#C99752]/25 selection:text-[#28150E]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body data-page="home">
+    <header id="site-header" class="site-header is-hero-transparent"></header>
+
+    <main>
+      <!-- A. CINEMATIC HERO SECTION -->
+      <section class="hero-home">
+        <div class="hero-home__inner">
+          <img
+            src="./assets/images/velora_hero_showcase_1797189793063.jpg"
+            alt="ولورا — شکلات، قهوه و سوغاتی‌های خاص"
+            class="hero-home__img"
+          />
+          <div class="hero-home__scrim"></div>
+          <div class="hero-bottom-fade"></div>
+
+          <div class="container" style="position:relative;z-index:10;width:100%;">
+            <div class="hero-home__content">
+              <h1 class="font-editorial" style="margin:0;">
+                <span class="hero-brand-title" data-i18n-fa="ولورا" data-i18n-en="VELORA">ولورا</span>
+                <span
+                  class="hero-main-title"
+                  data-i18n-fa="جایی که طعم‌ها به زیبایی می‌رسند..."
+                  data-i18n-en="Where Flavors Meet Pure Elegance..."
+                >
+                  جایی که طعم‌ها به زیبایی می‌رسند...
+                </span>
+              </h1>
+              <p
+                class="hero-subtitle"
+                data-i18n-fa="شکلات، قهوه و سوغاتی‌های خاص در یک تجربه لوکس"
+                data-i18n-en="Artisanal chocolates, specialty coffee, and curated keepsakes in one luxury experience."
+              >
+                شکلات، قهوه و سوغاتی‌های خاص در یک تجربه لوکس
+              </p>
+
+              <div class="hero-actions">
+                <a href="products.html" class="btn-gold">
+                  <span data-i18n-fa="اکنون خرید کنید" data-i18n-en="Shop Now">اکنون خرید کنید</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                </a>
+              </div>
+
+              <div class="scroll-mouse" aria-hidden="true">
+                <div class="scroll-mouse__pill"><span class="scroll-mouse__dot"></span></div>
+                <span style="width:4rem;height:1px;background:linear-gradient(to right,rgba(216,174,112,0.6),transparent);"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. FOUR PROMINENT CATEGORY CARDS -->
+      <section class="hero-cats-wrap" data-reveal>
+        <div class="container">
+          <div id="home-categories" class="grid-4"></div>
+        </div>
+      </section>
+
+      <!-- C. FEATURED PRODUCTS CAROUSEL -->
+      <section style="padding-block:2.75rem 3.5rem;" data-reveal>
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-heading__row">
+              <span class="section-heading__line-start"></span>
+              <h2
+                class="font-editorial section-heading__title"
+                data-i18n-fa="محصولات محبوب ولورا"
+                data-i18n-en="VELORA Signature Favorites"
+              >
+                محصولات محبوب ولورا
+              </h2>
+              <span class="section-heading__line-end"></span>
+            </div>
+            <p
+              class="section-heading__sub"
+              data-i18n-fa="انتخابی خاص برای لحظات خاص شما"
+              data-i18n-en="Hand-selected masterpieces for memorable moments"
+            >
+              انتخابی خاص برای لحظات خاص شما
+            </p>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem;">
+            <a
+              href="products.html"
+              class="btn-outline-gold"
+              style="border-radius:999px;background:linear-gradient(180deg,#EBD3B8 0%,rgba(223,184,122,0.75) 100%);"
+            >
+              <span data-i18n-fa="مشاهده همه محصولات" data-i18n-en="View All Products">مشاهده همه محصولات</span>
+            </a>
+          </div>
+
+          <div class="carousel-wrap">
+            <button type="button" id="carousel-prev" class="carousel-nav-btn carousel-nav-btn--start" aria-label="Previous">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" id="carousel-next" class="carousel-nav-btn carousel-nav-btn--end" aria-label="Next">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div id="home-featured-grid" class="grid-4"></div>
+            <div id="home-carousel-dots" class="carousel-dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. EDITORIAL STORY BANNER -->
+      <section class="story-band" data-reveal>
+        <div class="story-band__grid">
+          <div class="story-band__media">
+            <img src="./assets/images/velora_gourmet_treats_1797189795691.jpg" alt="داستان ولورا" />
+            <div style="position:absolute;inset:0;background:rgba(40,21,14,0.38);display:flex;align-items:center;justify-content:center;">
+              <button type="button" id="open-story-modal" class="story-band__play">
+                <span class="story-band__play-circle">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#D8AE70"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </span>
+                <span style="font-size:0.875rem;font-weight:700;" data-i18n-fa="مشاهده ویدیو" data-i18n-en="Watch Atelier Film">مشاهده ویدیو</span>
+              </button>
+            </div>
+          </div>
+          <div class="story-band__copy">
+            <h2 class="font-editorial" style="margin:0;font-size:2rem;font-weight:800;" data-i18n-fa="داستان ولورا" data-i18n-en="The Story of VELORA">داستان ولورا</h2>
+            <p style="margin:0.4rem 0 0;font-size:1rem;font-weight:700;color:#70432D;" data-i18n-fa="روایتی از عشق، طعم و ظرافت" data-i18n-en="A Narrative of Craft, Warmth & Elegance">روایتی از عشق، طعم و ظرافت</p>
+            <p
+              style="margin:0.85rem 0 0;font-size:0.875rem;color:#70432D;line-height:1.85;"
+              data-i18n-fa="ولورا، برندی است برای کسانی که به زیبایی در جزئیات اهمیت می‌دهند؛ جایی که شکلات و قهوه، لحظات زندگی را خاص‌تر می‌کنند."
+              data-i18n-en="VELORA is crafted for those who cherish beauty in every quiet detail—where fine chocolate and specialty coffee elevate everyday moments."
+            >
+              ولورا، برندی است برای کسانی که به زیبایی در جزئیات اهمیت می‌دهند؛ جایی که شکلات و قهوه، لحظات زندگی را خاص‌تر می‌کنند.
+            </p>
+            <div style="margin-top:1.35rem;">
+              <a href="about.html" class="btn-gold" data-i18n-fa="بیشتر بدانید +" data-i18n-en="Discover More +">بیشتر بدانید +</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. GIFT PROMO BANNER -->
+      <section style="padding-block:2.75rem;" data-reveal>
+        <div class="container">
+          <div class="gift-banner-card">
+            <img
+              src="./assets/images/velora_gift_collection_1797189796384.jpg"
+              alt="پک‌های هدیه ولورا"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.42;"
+            />
+            <div style="position:relative;z-index:1;padding:2.5rem 2rem;max-width:34rem;">
+              <span style="font-size:0.75rem;font-weight:700;color:#D8AE70;" data-i18n-fa="تشریفات هدیه‌دادن ولورا" data-i18n-en="VELORA Gifting Concierge">تشریفات هدیه‌دادن ولورا</span>
+              <h2 class="font-editorial" style="margin:0.45rem 0 0;font-size:1.85rem;font-weight:800;color:#FFF8F0;" data-i18n-fa="هدیه‌ای خاص برای عزیزانتان" data-i18n-en="A Bespoke Gift for Someone Extraordinary">هدیه‌ای خاص برای عزیزانتان</h2>
+              <p style="margin:0.65rem 0 0;font-size:0.875rem;color:#EBD3B8;line-height:1.75;" data-i18n-fa="با بسته‌بندی مخملی، روبان ساتن طلایی و کارت تبریک موم‌مهر دست‌نویس." data-i18n-en="Wrapped in champagne satin, velvet-touch boxes, and custom calligraphy greeting cards.">
+                با بسته‌بندی مخملی، روبان ساتن طلایی و کارت تبریک موم‌مهر دست‌نویس.
+              </p>
+              <a href="gifts.html" class="btn-gold" style="margin-top:1.25rem;" data-i18n-fa="مشاهده پک‌های هدیه" data-i18n-en="Explore Gift Boxes">مشاهده پک‌های هدیه</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. TRUST STRIP -->
+      <section class="trust-strip" style="padding-block:2.5rem;" data-reveal>
+        <div class="container">
+          <div class="grid-4">
+            <div class="trust-item">
+              <div style="width:2.75rem;height:2.75rem;border-radius:0.85rem;background:#F7EBDD;border:1px solid rgba(201,151,82,0.45);display:flex;align-items:center;justify-content:center;color:#C99752;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <h3 style="margin:0.2rem 0 0;font-size:0.9rem;font-weight:700;" data-i18n-fa="ارسال سریع و ایمن" data-i18n-en="Express Cold-Chain Delivery">ارسال سریع و ایمن</h3>
+              <p style="margin:0;font-size:0.75rem;color:#947963;" data-i18n-fa="بسته‌بندی ایزوله حرارتی ویژه شکلات" data-i18n-en="Temperature-protected parcel dispatch">بسته‌بندی ایزوله حرارتی ویژه شکلات</p>
+            </div>
+            <div class="trust-item">
+              <div style="width:2.75rem;height:2.75rem;border-radius:0.85rem;background:#F7EBDD;border:1px solid rgba(201,151,82,0.45);display:flex;align-items:center;justify-content:center;color:#C99752;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 style="margin:0.2rem 0 0;font-size:0.9rem;font-weight:700;" data-i18n-fa="کیفیت بی‌نظیر" data-i18n-en="100% Pure Provenance">کیفیت بی‌نظیر</h3>
+              <p style="margin:0;font-size:0.75rem;color:#947963;" data-i18n-fa="تولید دست‌ساز با مواد اولیه ممتاز" data-i18n-en="Small-batch crafted with pure ingredients">تولید دست‌ساز با مواد اولیه ممتاز</p>
+            </div>
+            <div class="trust-item">
+              <div style="width:2.75rem;height:2.75rem;border-radius:0.85rem;background:#F7EBDD;border:1px solid rgba(201,151,82,0.45);display:flex;align-items:center;justify-content:center;color:#C99752;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              </div>
+              <h3 style="margin:0.2rem 0 0;font-size:0.9rem;font-weight:700;" data-i18n-fa="پشتیبانی حرفه‌ای" data-i18n-en="Boutique Concierge">پشتیبانی حرفه‌ای</h3>
+              <p style="margin:0;font-size:0.75rem;color:#947963;" data-i18n-fa="مشاوره اختصاصی انتخاب هدیه و تلگرام" data-i18n-en="Dedicated gifting & Telegram care">مشاوره اختصاصی انتخاب هدیه و تلگرام</p>
+            </div>
+            <div class="trust-item">
+              <div style="width:2.75rem;height:2.75rem;border-radius:0.85rem;background:#F7EBDD;border:1px solid rgba(201,151,82,0.45);display:flex;align-items:center;justify-content:center;color:#C99752;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg>
+              </div>
+              <h3 style="margin:0.2rem 0 0;font-size:0.9rem;font-weight:700;" data-i18n-fa="سفارش امن و مطمئن" data-i18n-en="Guaranteed Freshness">سفارش امن و مطمئن</h3>
+              <p style="margin:0;font-size:0.75rem;color:#947963;" data-i18n-fa="تضمین سلامت فیزیکی و تاریخ رست" data-i18n-en="Pristine arrival & freshness promise">تضمین سلامت فیزیکی و تاریخ رست</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. JOURNAL PREVIEW -->
+      <section style="padding-block:3.5rem;" data-reveal>
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-heading__row">
+              <span class="section-heading__line-start"></span>
+              <h2 class="font-editorial section-heading__title" data-i18n-fa="مجله و مقالات ولورا" data-i18n-en="The VELORA Journal">مجله و مقالات ولورا</h2>
+              <span class="section-heading__line-end"></span>
+            </div>
+            <p class="section-heading__sub" data-i18n-fa="مطالب خواندنی درباره فرهنگ قهوه، هنر شکلات‌سازی و آداب هدیه‌دادن" data-i18n-en="Stories of cacao origin, specialty brewing rituals, and gifting craft">
+              مطالب خواندنی درباره فرهنگ قهوه، هنر شکلات‌سازی و آداب هدیه‌دادن
+            </p>
+          </div>
+          <div id="home-journal-grid" class="grid-3" style="margin-top:2rem;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Story Film Modal -->
+    <div id="story-modal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div style="background:#28150E;color:#FFF8F0;border:1px solid rgba(201,151,82,0.4);border-radius:1.5rem;max-width:46rem;width:100%;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid rgba(201,151,82,0.2);">
+          <strong style="color:#D8AE70;" data-i18n-fa="روایت کارگاه ولورا" data-i18n-en="Inside the VELORA Atelier">روایت کارگاه ولورا</strong>
+          <button type="button" id="close-story-modal" class="icon-btn-dark" aria-label="Close">✕</button>
+        </div>
+        <div style="padding:1.5rem;">
+          <div style="position:relative;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;border:1px solid rgba(201,151,82,0.3);">
+            <img src="./assets/images/velora_hero_showcase_1797189793063.jpg" alt="Atelier" style="width:100%;height:100%;object-fit:cover;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,21,14,0.88),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;">
+              <p style="margin:0;font-size:0.75rem;color:#D8AE70;" data-i18n-fa="فصل اول: از مزارع اکوادور تا سالن تمپرینگ" data-i18n-en="Chapter I: From Ecuadorian Harvest to Tempering Room">فصل اول: از مزارع اکوادور تا سالن تمپرینگ</p>
+              <h3 class="font-editorial" style="margin:0.35rem 0 0;font-size:1.35rem;" data-i18n-fa="هر دانه کاکائو و قهوه، امضای یک هنر دست‌ساز است." data-i18n-en="Every cacao bean and coffee cherry carries the signature of patience.">هر دانه کاکائو و قهوه، امضای یک هنر دست‌ساز است.</h3>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;gap:1rem;flex-wrap:wrap;">
+            <p style="margin:0;font-size:0.78rem;color:#EBD3B8;" data-i18n-fa="تمپرینگ دقیق، برشته‌کاری هفتگی و بسته‌بندی دستی برای خلق تجربه‌ای ماندگار." data-i18n-en="Precision tempering, weekly micro-roasting, and hand-tied satin ribbons.">تمپرینگ دقیق، برشته‌کاری هفتگی و بسته‌بندی دستی برای خلق تجربه‌ای ماندگار.</p>
+            <a href="about.html" class="btn-gold" data-i18n-fa="خواندن داستان کامل" data-i18n-en="Read Full Story">خواندن داستان کامل</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script src="./assets/js/data.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
   </body>
 </html>

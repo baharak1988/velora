@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فروشگاه ولورا | VELORA Luxury Shop</title>
+    <meta name="description" content="کلکسیون کامل شکلات دست‌ساز، قهوه تخصصی، سوغاتی اصیل و پک‌های هدیه ولورا" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body data-page="products">
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+      <section class="page-hero">
+        <img id="shop-hero-img" src="./assets/images/velora_shop_boutique_banner_1797192473996.jpg" alt="VELORA Boutique" class="page-hero__img" />
+        <div class="page-hero__scrim"></div>
+        <div class="page-hero__fade"></div>
+        <div class="container page-hero__inner">
+          <div class="breadcrumbs">
+            <a href="index.html" data-i18n-fa="خانه" data-i18n-en="Home">خانه</a>
+            <span>/</span>
+            <span id="shop-hero-crumb" data-i18n-fa="فروشگاه" data-i18n-en="Shop">فروشگاه</span>
+          </div>
+          <div style="text-align:center;max-width:44rem;margin-inline:auto;">
+            <h1 id="shop-hero-title" class="font-editorial" style="margin:0;font-size:clamp(1.85rem,4vw,3rem);font-weight:800;color:#FFF8F0;">
+              کلکسیون کامل فروشگاه ولورا
+            </h1>
+            <p id="shop-hero-sub" style="margin:0.75rem auto 0;font-size:0.95rem;color:#EBD3B8;line-height:1.8;">
+              مجموعه‌ای دست‌چین از شکلات‌های دست‌ساز تک‌خاستگاه، قهوه‌های تخصصی برشته‌شده، سوغاتی‌های اصیل ایرانی و پک‌های هدیه تشریفاتی.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container shop-layout">
+        <aside id="shop-sidebar-panel" class="shop-sidebar">
+          <div class="filter-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EBD3B8;padding-bottom:0.75rem;margin-bottom:1rem;">
+              <strong style="font-size:0.9rem;color:#38251B;" data-i18n-fa="فیلتر محصولات" data-i18n-en="Refine Selection">فیلتر محصولات</strong>
+              <button type="button" id="shop-reset-btn" style="border:none;background:transparent;color:#C99752;font-size:0.75rem;font-weight:700;" data-i18n-fa="حذف همه" data-i18n-en="Reset">حذف همه</button>
+            </div>
+
+            <div style="margin-bottom:1.15rem;">
+              <label for="shop-search-input" style="display:block;font-size:0.78rem;font-weight:700;color:#70432D;margin-bottom:0.4rem;" data-i18n-fa="جستجو" data-i18n-en="Search">جستجو</label>
+              <input id="shop-search-input" type="search" class="velora-input" data-ph-fa="نام محصول..." data-ph-en="Search items..." placeholder="نام محصول..." />
+            </div>
+
+            <div style="margin-bottom:1.15rem;">
+              <p style="margin:0 0 0.5rem;font-size:0.78rem;font-weight:700;color:#70432D;" data-i18n-fa="دسته‌بندی" data-i18n-en="Category">دسته‌بندی</p>
+              <div id="filter-cat-list" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
+            </div>
+
+            <div style="margin-bottom:1.15rem;">
+              <p style="margin:0 0 0.5rem;font-size:0.78rem;font-weight:700;color:#70432D;" data-i18n-fa="محدوده قیمت" data-i18n-en="Price Tier">محدوده قیمت</p>
+              <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <button type="button" data-fprice="all" class="chip-btn is-active" style="justify-content:flex-start;" data-i18n-fa="همه قیمت‌ها" data-i18n-en="All Prices">همه قیمت‌ها</button>
+                <button type="button" data-fprice="under2" class="chip-btn" style="justify-content:flex-start;" data-i18n-fa="زیر ۲ میلیون تومان" data-i18n-en="Under 2M Toman">زیر ۲ میلیون تومان</button>
+                <button type="button" data-fprice="2to3" class="chip-btn" style="justify-content:flex-start;" data-i18n-fa="۲ تا ۳ میلیون تومان" data-i18n-en="2M – 3M Toman">۲ تا ۳ میلیون تومان</button>
+                <button type="button" data-fprice="over3" class="chip-btn" style="justify-content:flex-start;" data-i18n-fa="بالای ۳ میلیون تومان" data-i18n-en="Over 3M Toman">بالای ۳ میلیون تومان</button>
+              </div>
+            </div>
+
+            <div>
+              <p style="margin:0 0 0.5rem;font-size:0.78rem;font-weight:700;color:#70432D;" data-i18n-fa="حداقل امتیاز" data-i18n-en="Minimum Rating">حداقل امتیاز</p>
+              <div class="rating-grid">
+                <button type="button" data-frating="0" class="chip-btn is-active" data-i18n-fa="همه" data-i18n-en="All">همه</button>
+                <button type="button" data-frating="4" class="chip-btn">★ 4+</button>
+                <button type="button" data-frating="4.8" class="chip-btn">★ 4.8+</button>
+                <button type="button" data-frating="4.9" class="chip-btn">★ 4.9+</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="shop-main">
+          <div style="background:#FFF8F0;border:1px solid #EBD3B8;border-radius:1rem;padding:0.85rem 1.15rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1.5rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <button type="button" id="toggle-mobile-filters" class="chip-btn" style="display:inline-flex;">
+                <span data-i18n-fa="فیلترها" data-i18n-en="Filters">فیلترها</span>
+              </button>
+              <span id="shop-result-count" style="font-size:0.85rem;color:#70432D;font-weight:600;" class="tabular-nums"></span>
+            </div>
+            <select id="shop-sort-select" class="velora-select" style="width:auto;min-width:170px;padding-block:0.45rem;font-size:0.8rem;">
+              <option value="featured" data-i18n-fa="پیشنهادی ولورا" data-i18n-en="Featured">پیشنهادی ولورا</option>
+              <option value="price-asc" data-i18n-fa="ارزان‌ترین" data-i18n-en="Price: Low to High">ارزان‌ترین</option>
+              <option value="price-desc" data-i18n-fa="گران‌ترین" data-i18n-en="Price: High to Low">گران‌ترین</option>
+              <option value="rating" data-i18n-fa="محبوب‌ترین" data-i18n-en="Highest Rated">محبوب‌ترین</option>
+            </select>
+          </div>
+
+          <div id="shop-products-grid" class="grid-3"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="./assets/js/data.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </body>
+</html>

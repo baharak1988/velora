@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سوالات متداول | VELORA FAQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body data-page="faq">
+    <header id="site-header" class="site-header"></header>
+
+    <main style="padding-block:2.5rem 4rem;">
+      <div class="container" style="max-width:56rem;">
+        <div class="breadcrumbs">
+          <a href="index.html" data-i18n-fa="خانه" data-i18n-en="Home">خانه</a>
+          <span>/</span>
+          <span data-i18n-fa="سوالات متداول" data-i18n-en="FAQ">سوالات متداول</span>
+        </div>
+
+        <div style="text-align:center;margin:1rem 0 2rem;">
+          <h1 class="font-editorial" style="margin:0;font-size:2.25rem;font-weight:800;color:#38251B;" data-i18n-fa="سوالات متداول ولورا" data-i18n-en="Frequently Asked Questions">سوالات متداول ولورا</h1>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;margin-bottom:2rem;">
+          <button type="button" data-faq-cat="all" class="chip-btn is-active" data-i18n-fa="همه" data-i18n-en="All">همه</button>
+          <button type="button" data-faq-cat="ordering" class="chip-btn" data-i18n-fa="ثبت سفارش" data-i18n-en="Ordering">ثبت سفارش</button>
+          <button type="button" data-faq-cat="shipping" class="chip-btn" data-i18n-fa="ارسال و تحویل" data-i18n-en="Shipping">ارسال و تحویل</button>
+          <button type="button" data-faq-cat="quality" class="chip-btn" data-i18n-fa="کیفیت و تازگی" data-i18n-en="Quality">کیفیت و تازگی</button>
+          <button type="button" data-faq-cat="gifting" class="chip-btn" data-i18n-fa="بسته‌بندی هدیه" data-i18n-en="Gifting">بسته‌بندی هدیه</button>
+        </div>
+
+        <div id="faq-list" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="./assets/js/data.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </body>
+</html>
