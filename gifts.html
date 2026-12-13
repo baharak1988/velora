@@ -97,11 +97,13 @@
             <p style="margin:0.6rem 0 1.5rem;font-size:0.875rem;color:#EBD3B8;" data-i18n-fa="برای سفارش‌های بالای ۱۰ پک با بسته‌بندی طلاکوب و ارسال چندمسیره، درخواست خود را ثبت کنید یا مستقیم در تلگرام پیام دهید." data-i18n-en="Custom gold-foiled sleeves and multi-address dispatch starting from 10 boxes.">
               برای سفارش‌های بالای ۱۰ پک با بسته‌بندی طلاکوب و ارسال چندمسیره، درخواست خود را ثبت کنید یا مستقیم در تلگرام پیام دهید.
             </p>
-            <form id="corporate-gift-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;">
+            <form id="corporate-gift-form" style="display:flex;flex-direction:column;align-items:center;gap:0.85rem;max-width:28rem;margin-inline:auto;">
               <input id="corp-company" type="text" required class="velora-input" style="background:#3B2016;color:#FFF8F0;border-color:rgba(201,151,82,0.35);" data-ph-fa="نام شرکت یا سازمان..." data-ph-en="Company name..." placeholder="نام شرکت یا سازمان..." />
               <input id="corp-qty" type="number" min="10" value="25" class="velora-input" style="background:#3B2016;color:#FFF8F0;border-color:rgba(201,151,82,0.35);" placeholder="تعداد پک" />
-              <button type="submit" class="btn-gold" data-i18n-fa="ثبت درخواست" data-i18n-en="Submit Request">ثبت درخواست</button>
-              <button type="button" id="corporate-telegram-btn" class="btn-telegram" data-i18n-fa="استعلام در تلگرام" data-i18n-en="Inquire on Telegram">استعلام در تلگرام</button>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;width:100%;">
+                <button type="submit" class="btn-gold" data-i18n-fa="ثبت درخواست" data-i18n-en="Submit Request">ثبت درخواست</button>
+                <button type="button" id="corporate-telegram-btn" class="btn-telegram" data-i18n-fa="استعلام در تلگرام" data-i18n-en="Inquire on Telegram">استعلام در تلگرام</button>
+              </div>
             </form>
             <p id="corporate-gift-ok" class="hidden" style="margin:0.75rem 0 0;font-size:0.8rem;color:#D8AE70;" data-i18n-fa="✓ درخواست سازمانی شما با موفقیت ثبت شد." data-i18n-en="✓ Your corporate gifting request has been received.">✓ درخواست سازمانی شما با موفقیت ثبت شد.</p>
           </div>
