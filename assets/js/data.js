@@ -3,7 +3,7 @@
    ========================================================================== */
 
 window.VELORA_DATA = {
-  telegramUsername: 'velora_boutique',
+  telegramUsername: 'velora_cofee_bot',
 
   categories: [
     {
