@@ -16,7 +16,13 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 }) => {
   const [hasError, setHasError] = useState(false);
 
-  if (hasError || !src) {
+  const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const resolvedSrc =
+    src && src.startsWith('/') && !src.startsWith('//')
+      ? `${basePrefix}${src}`
+      : src;
+
+  if (hasError || !resolvedSrc) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#EBD3B8] via-[#F7EBDD] to-[#D8AE70]/40 text-[#70432D] p-4 text-center ${className}`}
@@ -33,7 +39,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

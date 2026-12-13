@@ -38,7 +38,7 @@ export default function App() {
       <AccountProvider>
         <WishlistProvider>
           <CartProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
               <ScrollToTop />
               <div className="min-h-screen flex flex-col bg-[#F7EBDD] text-[#38251B]">
                 <Header />
