@@ -338,19 +338,23 @@
               </button>
             </div>
           </div>
-
-          <div id="mega-menu" class="mega-menu"></div>
         </div>
+        <div id="mega-menu" class="mega-menu"></div>
       `;
 
-      // Bind header listeners
-      headerEl.addEventListener('mouseleave', () => setMegaMenu(null));
+      // Bind header listeners with smooth hover intent
+      headerEl.addEventListener('mouseleave', () => scheduleMegaClose());
+      headerEl.addEventListener('mouseenter', () => cancelMegaClose());
       headerEl.querySelectorAll('[data-close-mega]').forEach((el) => {
-        el.addEventListener('mouseenter', () => setMegaMenu(null));
+        el.addEventListener('mouseenter', () => scheduleMegaClose(90));
       });
       headerEl.querySelectorAll('[data-mega]').forEach((el) => {
-        el.addEventListener('mouseenter', () => setMegaMenu(el.dataset.mega));
+        el.addEventListener('mouseenter', () => {
+          cancelMegaClose();
+          setMegaMenu(el.dataset.mega);
+        });
       });
+      document.getElementById('mega-menu')?.addEventListener('mouseenter', () => cancelMegaClose());
       headerEl.querySelectorAll('[data-set-lang]').forEach((btn) => {
         btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
       });
@@ -451,11 +455,33 @@
     updateHeaderBadges();
   }
 
+  let megaCloseTimer = null;
+
+  function cancelMegaClose() {
+    if (megaCloseTimer) {
+      clearTimeout(megaCloseTimer);
+      megaCloseTimer = null;
+    }
+  }
+
+  function scheduleMegaClose(delay = 140) {
+    cancelMegaClose();
+    megaCloseTimer = setTimeout(() => {
+      setMegaMenu(null);
+    }, delay);
+  }
+
   function setMegaMenu(type) {
+    cancelMegaClose();
+    const prevType = state.megaMenu;
     state.megaMenu = type;
     const header = document.getElementById('site-header');
     const panel = document.getElementById('mega-menu');
     if (!panel || !header) return;
+
+    header.querySelectorAll('.nav-mega-trigger').forEach((trigger) => {
+      trigger.classList.toggle('is-open', Boolean(type && trigger.dataset.mega === type));
+    });
 
     if (!type) {
       panel.classList.remove('is-open');
@@ -463,6 +489,11 @@
       return;
     }
 
+    if (prevType === type && panel.classList.contains('is-open')) {
+      return;
+    }
+
+    const wasOpen = panel.classList.contains('is-open');
     header.classList.remove('is-hero-transparent');
     const featured =
       type === 'gifts'
@@ -518,7 +549,17 @@
         </div>
       </div>
     `;
-    panel.classList.add('is-open');
+
+    if (wasOpen) {
+      panel.classList.add('is-open');
+    } else {
+      void panel.offsetHeight;
+      requestAnimationFrame(() => {
+        if (state.megaMenu === type) {
+          panel.classList.add('is-open');
+        }
+      });
+    }
   }
 
   function ensureDrawersMounted() {
@@ -847,13 +888,238 @@
         .join('');
     }
 
-    // Story Modal triggers
-    document.getElementById('open-story-modal')?.addEventListener('click', () => {
-      document.getElementById('story-modal')?.classList.add('is-open');
+    // 4. 3D Scroll-Driven Edge-to-Edge Hero Video (Zero-Lag All-Iframe Scrub)
+    initHeroScrollVideo();
+
+    // Story Modal triggers (responsive video: 1 for desktop, 2 for mobile)
+    const storyModal = document.getElementById('story-modal');
+    const storyVideo = document.getElementById('story-modal-video');
+    const DESKTOP_STORY_VIDEO = './assets/aistudio/1_6c868205.mp4';
+    const MOBILE_STORY_VIDEO = './assets/aistudio/2_8d9c504a.mp4';
+
+    const openStoryVideo = () => {
+      if (!storyModal) return;
+      if (storyVideo) {
+        const isMobile = window.matchMedia('(max-width: 767px)').matches;
+        const targetSrc = isMobile ? MOBILE_STORY_VIDEO : DESKTOP_STORY_VIDEO;
+        if (storyVideo.getAttribute('src') !== targetSrc) {
+          storyVideo.setAttribute('src', targetSrc);
+          storyVideo.load();
+        }
+        storyVideo.currentTime = 0;
+        storyVideo.play().catch(() => {});
+      }
+      storyModal.classList.add('is-open');
+    };
+
+    const closeStoryVideo = () => {
+      if (!storyModal) return;
+      storyModal.classList.remove('is-open');
+      if (storyVideo) {
+        storyVideo.pause();
+      }
+    };
+
+    document.querySelector('.story-band__media')?.addEventListener('click', openStoryVideo);
+    document.getElementById('close-story-modal')?.addEventListener('click', closeStoryVideo);
+    storyModal?.addEventListener('click', (e) => {
+      if (e.target === storyModal) closeStoryVideo();
     });
-    document.getElementById('close-story-modal')?.addEventListener('click', () => {
-      document.getElementById('story-modal')?.classList.remove('is-open');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && storyModal?.classList.contains('is-open')) {
+        closeStoryVideo();
+      }
     });
+  }
+
+  function initHeroScrollVideo() {
+    const runway = document.getElementById('hero-scroll-runway');
+    const sticky = runway?.querySelector('.hero-home__inner');
+    const stageEl = document.getElementById('hero-3d-stage');
+    const contentEl = document.getElementById('hero-3d-content');
+    const videoEl = document.getElementById('hero-scroll-video');
+    if (!runway || !sticky || !stageEl || !videoEl || runway.dataset.heroInit === '1') return;
+    runway.dataset.heroInit = '1';
+
+    const DESKTOP_HERO = {
+      src: './assets/aistudio/Hero_8f41408d.mp4',
+      poster: './assets/aistudio/Hero_poster.jpg',
+    };
+    const MOBILE_HERO = {
+      src: './assets/aistudio/hero2_579b6ade.mp4',
+      poster: './assets/aistudio/hero2_poster.jpg',
+    };
+
+    const blobCache = {};
+    let activeKey = null;
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    let smoothMouseX = 0;
+    let smoothMouseY = 0;
+    let rafId = null;
+
+    videoEl.autoplay = false;
+    videoEl.loop = false;
+    videoEl.muted = true;
+    videoEl.pause();
+
+    function computeProgress() {
+      const stickyH = sticky.offsetHeight || window.innerHeight;
+      const maxScroll = Math.max(1, runway.offsetHeight - stickyH);
+      const rect = runway.getBoundingClientRect();
+      targetProgress = Math.max(0, Math.min(1, -rect.top / maxScroll));
+    }
+
+    function applyTransformsAndScrub() {
+      const arc = Math.sin(smoothProgress * Math.PI);
+      const yawWave = Math.sin(smoothProgress * Math.PI * 2);
+
+      const scale = 1.0 + arc * 0.08;
+      const rotX = arc * 3.6 + smoothMouseY * -1.8;
+      const rotY = yawWave * 2.8 + smoothMouseX * 2.4;
+      const translateZ = arc * 26;
+      const translateY = arc * -8;
+
+      stageEl.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+
+      if (contentEl) {
+        const textY = arc * -18;
+        const textZ = 40 + arc * 26;
+        const textScale = 1 + arc * 0.03;
+        contentEl.style.transform = `translate3d(${(smoothMouseX * -10).toFixed(2)}px, ${textY.toFixed(2)}px, ${textZ.toFixed(2)}px) scale(${textScale.toFixed(4)})`;
+        contentEl.style.opacity = '1';
+      }
+
+      let needsVideoCatchup = false;
+      if (videoEl.readyState >= 1 && Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+        const maxT = Math.max(0, videoEl.duration - 0.04);
+        const desiredTime = Math.min(maxT, Math.max(0, smoothProgress * maxT));
+        const diff = Math.abs(videoEl.currentTime - desiredTime);
+        if (diff > 0.014) {
+          if (!videoEl.seeking) {
+            videoEl.currentTime = desiredTime;
+          } else {
+            needsVideoCatchup = true;
+          }
+        }
+      }
+      return needsVideoCatchup;
+    }
+
+    function tick() {
+      rafId = null;
+      smoothProgress += (targetProgress - smoothProgress) * 0.14;
+      smoothMouseX += (targetMouseX - smoothMouseX) * 0.08;
+      smoothMouseY += (targetMouseY - smoothMouseY) * 0.08;
+
+      if (Math.abs(targetProgress - smoothProgress) < 0.0003) smoothProgress = targetProgress;
+      if (Math.abs(targetMouseX - smoothMouseX) < 0.0005) smoothMouseX = targetMouseX;
+      if (Math.abs(targetMouseY - smoothMouseY) < 0.0005) smoothMouseY = targetMouseY;
+
+      const needsVideoCatchup = applyTransformsAndScrub();
+
+      const stillMoving =
+        Math.abs(targetProgress - smoothProgress) > 0.0003 ||
+        Math.abs(targetMouseX - smoothMouseX) > 0.0005 ||
+        Math.abs(targetMouseY - smoothMouseY) > 0.0005 ||
+        needsVideoCatchup;
+
+      if (stillMoving) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function scheduleTick() {
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    async function loadResponsiveHeroSource() {
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
+      const key = isMobile ? 'mobile' : 'desktop';
+      if (key === activeKey) return;
+      activeKey = key;
+
+      const asset = isMobile ? MOBILE_HERO : DESKTOP_HERO;
+      videoEl.setAttribute('poster', asset.poster);
+
+      try {
+        if (!blobCache[asset.src]) {
+          const resp = await fetch(asset.src);
+          if (!resp.ok) throw new Error('fetch failed');
+          const blob = await resp.blob();
+          blobCache[asset.src] = URL.createObjectURL(blob);
+        }
+        if (activeKey === key) {
+          videoEl.src = blobCache[asset.src];
+          videoEl.pause();
+          videoEl.load();
+        }
+      } catch (_) {
+        if (activeKey === key) {
+          videoEl.src = asset.src;
+          videoEl.pause();
+          videoEl.load();
+        }
+      }
+    }
+
+    videoEl.addEventListener('loadedmetadata', () => {
+      videoEl.pause();
+      computeProgress();
+      smoothProgress = targetProgress;
+      applyTransformsAndScrub();
+      scheduleTick();
+    });
+
+    videoEl.addEventListener('seeked', () => {
+      scheduleTick();
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        computeProgress();
+        scheduleTick();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'resize',
+      () => {
+        loadResponsiveHeroSource();
+        computeProgress();
+        scheduleTick();
+      },
+      { passive: true }
+    );
+
+    sticky.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const rect = sticky.getBoundingClientRect();
+        targetMouseX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        targetMouseY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+        scheduleTick();
+      },
+      { passive: true }
+    );
+
+    sticky.addEventListener('pointerleave', () => {
+      targetMouseX = 0;
+      targetMouseY = 0;
+      scheduleTick();
+    });
+
+    computeProgress();
+    smoothProgress = targetProgress;
+    applyTransformsAndScrub();
+    loadResponsiveHeroSource();
   }
 
   function renderHomeCarousel() {

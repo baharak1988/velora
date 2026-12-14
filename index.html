@@ -27,19 +27,24 @@
     <header id="site-header" class="site-header is-hero-transparent"></header>
 
     <main>
-      <!-- A. CINEMATIC HERO SECTION -->
-      <section class="hero-home">
+      <!-- A. CINEMATIC 3D SCROLL-DRIVEN HERO SECTION -->
+      <section class="hero-home" id="hero-scroll-runway">
         <div class="hero-home__inner">
-          <img
-            src="./assets/images/velora_hero_showcase_1797189793063.jpg"
-            alt="ولورا — شکلات، قهوه و سوغاتی‌های خاص"
-            class="hero-home__img"
-          />
+          <div class="hero-3d-stage" id="hero-3d-stage">
+            <video
+              id="hero-scroll-video"
+              class="hero-home__video"
+              muted
+              playsinline
+              preload="auto"
+              poster="./assets/aistudio/Hero_poster.jpg"
+            ></video>
+          </div>
           <div class="hero-home__scrim"></div>
           <div class="hero-bottom-fade"></div>
 
           <div class="container" style="position:relative;z-index:10;width:100%;">
-            <div class="hero-home__content">
+            <div class="hero-home__content" id="hero-3d-content">
               <h1 class="font-editorial" style="margin:0;">
                 <span class="hero-brand-title" data-i18n-fa="ولورا" data-i18n-en="VELORA">ولورا</span>
                 <span
@@ -131,17 +136,6 @@
       <!-- D. EDITORIAL STORY BANNER -->
       <section class="story-band" data-reveal>
         <div class="story-band__grid">
-          <div class="story-band__media">
-            <img src="./assets/images/velora_gourmet_treats_1797189795691.jpg" alt="داستان ولورا" />
-            <div style="position:absolute;inset:0;background:rgba(40,21,14,0.38);display:flex;align-items:center;justify-content:center;">
-              <button type="button" id="open-story-modal" class="story-band__play">
-                <span class="story-band__play-circle">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#D8AE70"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                </span>
-                <span style="font-size:0.875rem;font-weight:700;" data-i18n-fa="مشاهده ویدیو" data-i18n-en="Watch Atelier Film">مشاهده ویدیو</span>
-              </button>
-            </div>
-          </div>
           <div class="story-band__copy">
             <h2 class="font-editorial" style="margin:0;font-size:2rem;font-weight:800;" data-i18n-fa="داستان ولورا" data-i18n-en="The Story of VELORA">داستان ولورا</h2>
             <p style="margin:0.4rem 0 0;font-size:1rem;font-weight:700;color:#70432D;" data-i18n-fa="روایتی از عشق، طعم و ظرافت" data-i18n-en="A Narrative of Craft, Warmth & Elegance">روایتی از عشق، طعم و ظرافت</p>
@@ -154,6 +148,17 @@
             </p>
             <div style="margin-top:1.35rem;">
               <a href="about.html" class="btn-gold" data-i18n-fa="بیشتر بدانید +" data-i18n-en="Discover More +">بیشتر بدانید +</a>
+            </div>
+          </div>
+          <div class="story-band__media">
+            <img src="./assets/images/velora_gourmet_treats_1797189795691.jpg" alt="داستان ولورا" />
+            <div class="story-band__media-overlay">
+              <button type="button" id="open-story-modal" class="story-band__play">
+                <span class="story-band__play-circle">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#D8AE70"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </span>
+                <span style="font-size:0.875rem;font-weight:700;" data-i18n-fa="مشاهده ویدیو" data-i18n-en="Watch Atelier Film">مشاهده ویدیو</span>
+              </button>
             </div>
           </div>
         </div>
@@ -236,18 +241,21 @@
 
     <!-- Story Film Modal -->
     <div id="story-modal" class="modal-overlay" role="dialog" aria-modal="true">
-      <div style="background:#28150E;color:#FFF8F0;border:1px solid rgba(201,151,82,0.4);border-radius:1.5rem;max-width:46rem;width:100%;overflow:hidden;">
+      <div class="story-modal__card">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid rgba(201,151,82,0.2);">
           <strong style="color:#D8AE70;" data-i18n-fa="روایت کارگاه ولورا" data-i18n-en="Inside the VELORA Atelier">روایت کارگاه ولورا</strong>
           <button type="button" id="close-story-modal" class="icon-btn-dark" aria-label="Close">✕</button>
         </div>
-        <div style="padding:1.5rem;">
-          <div style="position:relative;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;border:1px solid rgba(201,151,82,0.3);">
-            <img src="./assets/images/velora_hero_showcase_1797189793063.jpg" alt="Atelier" style="width:100%;height:100%;object-fit:cover;" />
-            <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,21,14,0.88),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;">
-              <p style="margin:0;font-size:0.75rem;color:#D8AE70;" data-i18n-fa="فصل اول: از مزارع اکوادور تا سالن تمپرینگ" data-i18n-en="Chapter I: From Ecuadorian Harvest to Tempering Room">فصل اول: از مزارع اکوادور تا سالن تمپرینگ</p>
-              <h3 class="font-editorial" style="margin:0.35rem 0 0;font-size:1.35rem;" data-i18n-fa="هر دانه کاکائو و قهوه، امضای یک هنر دست‌ساز است." data-i18n-en="Every cacao bean and coffee cherry carries the signature of patience.">هر دانه کاکائو و قهوه، امضای یک هنر دست‌ساز است.</h3>
-            </div>
+        <div style="padding:1.25rem 1.5rem 1.5rem;">
+          <div id="story-video-frame" class="story-video-frame">
+            <video
+              id="story-modal-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="./assets/images/velora_gourmet_treats_1797189795691.jpg"
+              style="width:100%;height:100%;object-fit:cover;display:block;background:#160B07;"
+            ></video>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;gap:1rem;flex-wrap:wrap;">
             <p style="margin:0;font-size:0.78rem;color:#EBD3B8;" data-i18n-fa="تمپرینگ دقیق، برشته‌کاری هفتگی و بسته‌بندی دستی برای خلق تجربه‌ای ماندگار." data-i18n-en="Precision tempering, weekly micro-roasting, and hand-tied satin ribbons.">تمپرینگ دقیق، برشته‌کاری هفتگی و بسته‌بندی دستی برای خلق تجربه‌ای ماندگار.</p>
