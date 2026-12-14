@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VELORA — Vanilla JS Application Controller (Zero Dependencies, GitHub Pages Ready)
+   CAVORA — Vanilla JS Application Controller (Zero Dependencies, GitHub Pages Ready)
    ========================================================================== */
 
 (function () {
@@ -113,23 +113,22 @@
     const iconDim = size === 'md' ? 38 : 30;
     const tagline = state.lang === 'fa' ? 'طعم ظرافت و لذت' : 'A TASTE OF ELEGANCE';
     return `
-      <a href="index.html" class="brand-logo brand-logo--stacked brand-logo--${size}" aria-label="VELORA">
+      <a href="index.html" class="brand-logo brand-logo--stacked brand-logo--${size}" aria-label="CAVORA">
         <svg width="${iconDim}" height="${iconDim}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="velGold_${size}" x1="12" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <linearGradient id="cavGold_${size}" x1="12" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#F2D7A4"/><stop offset="45%" stop-color="#D8AE70"/><stop offset="100%" stop-color="#9A692C"/>
             </linearGradient>
           </defs>
-          <path d="M22 14C14 20 11 33 17 43C20 48 25 51 30 52" stroke="url(#velGold_${size})" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
-          <path d="M14 14L31.5 52L49 14H42.5L31.5 39.5L20.5 14H14Z" fill="url(#velGold_${size})"/>
-          <path d="M35.5 52C44 43 48 31 45 20C43.5 15 39 12 34 12C39 15 41 21 39 29C37.5 35 33.5 41 29.5 45L35.5 52Z" fill="url(#velGold_${size})" opacity="0.9"/>
-          <g transform="translate(34 25) rotate(28)">
-            <ellipse cx="0" cy="0" rx="6" ry="9" fill="#28150E" stroke="url(#velGold_${size})" stroke-width="1.5"/>
-            <path d="M0 -7.5C-1.8 -3 1.8 3 0 7.5" stroke="url(#velGold_${size})" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M40.5 23C37 19.5 31.8 18.5 27 20.5C21.2 23 18.5 29 19.5 35.5C20.5 42 26 46 32.5 45.8" stroke="url(#cavGold_${size})" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+          <path d="M44 19C39.5 14.2 32.5 12.5 25.5 15.2C17.2 18.4 12.5 26.8 13.8 36C15.1 45.4 23.2 51.5 33 51C39.2 50.7 44.2 47.6 47 43.2" stroke="url(#cavGold_${size})" stroke-width="5.2" stroke-linecap="round"/>
+          <g transform="translate(43 32) rotate(22)">
+            <ellipse cx="0" cy="0" rx="5.6" ry="8.5" fill="#28150E" stroke="url(#cavGold_${size})" stroke-width="1.5"/>
+            <path d="M0 -7C-1.7 -2.8 1.7 2.8 0 7" stroke="url(#cavGold_${size})" stroke-width="1.3" stroke-linecap="round"/>
           </g>
         </svg>
         <div class="brand-logo__text">
-          <span class="brand-logo__wordmark">VELORA</span>
+          <span class="brand-logo__wordmark">CAVORA</span>
           <span class="brand-logo__tagline">
             <span class="brand-logo__line"></span>
             <span>${tagline}</span>
@@ -230,7 +229,7 @@
       const lineTotalUsd = variant.priceUsd * qty;
       return isFa
         ? [
-            'سلام تیم ولورا 🍫☕',
+            'سلام تیم کاوورا 🍫☕',
             'سفارش مستقیم از سایت:',
             `• محصول: ${product.name.fa}`,
             `• مدل/وزن: ${variant.label.fa}`,
@@ -238,7 +237,7 @@
             `• مبلغ کل: ${formatPrice(lineTotalToman, lineTotalUsd)}`,
           ].join('\n')
         : [
-            'Hello VELORA Boutique,',
+            'Hello CAVORA Boutique,',
             'Direct Order from Website:',
             `• Product: ${product.name.en}`,
             `• Variant: ${variant.label.en}`,
@@ -251,8 +250,8 @@
     const totalUsd = state.cart.reduce((s, i) => s + i.priceUsd * i.quantity, 0);
 
     const lines = isFa
-      ? ['سلام تیم ولورا 🍫☕', 'درخواست ثبت سفارش جدید از سایت:']
-      : ['Hello VELORA Boutique,', 'New Website Order:'];
+      ? ['سلام تیم کاوورا 🍫☕', 'درخواست ثبت سفارش جدید از سایت:']
+      : ['Hello CAVORA Boutique,', 'New Website Order:'];
 
     state.cart.forEach((item, idx) => {
       const subT = item.priceToman * item.quantity;
@@ -404,7 +403,7 @@
             </div>
 
             <div class="footer-col-news">
-              <h3 class="footer-title">${t({ fa: 'در خبرنامه ما عضو شوید', en: 'Join the VELORA Circle' })}</h3>
+              <h3 class="footer-title">${t({ fa: 'در خبرنامه ما عضو شوید', en: 'Join the CAVORA Circle' })}</h3>
               <p style="font-size:0.75rem;color:rgba(235,211,184,0.8);margin:0 0 0.75rem;line-height:1.7;">
                 ${t({ fa: 'برای دریافت جدیدترین پیشنهادها و تخفیف‌ها در خبرنامه ثبت‌نام کنید.', en: 'Receive seasonal collection invitations and exclusive tastings.' })}
               </p>
@@ -413,7 +412,7 @@
                 <button type="submit" class="btn-gold" style="padding:0.45rem 1.15rem;font-size:0.75rem;">${t({ fa: 'عضویت', en: 'Subscribe' })}</button>
               </form>
               <p id="footer-newsletter-ok" class="hidden" style="font-size:0.72rem;color:#D8AE70;margin:0.45rem 0 0;">
-                ${t({ fa: '✓ عضویت شما در خبرنامه ثبت شد.', en: '✓ Welcome to the VELORA Circle.' })}
+                ${t({ fa: '✓ عضویت شما در خبرنامه ثبت شد.', en: '✓ Welcome to the CAVORA Circle.' })}
               </p>
             </div>
 
@@ -433,8 +432,8 @@
             <p class="footer-copyright">
               ${
                 state.lang === 'fa'
-                  ? '© 2026 ولورا — تمامی حقوق محفوظ است · طراحی شده توسط شرکت <a href="https://webeta.ir" target="_blank" rel="noopener noreferrer" class="webeta-link">webeta</a>'
-                  : '© 2026 VELORA Luxury Boutique. All rights reserved · Designed by <a href="https://webeta.ir" target="_blank" rel="noopener noreferrer" class="webeta-link">webeta</a>'
+                  ? '© 2026 کاوورا — تمامی حقوق محفوظ است · طراحی شده توسط شرکت <a href="https://webeta.ir" target="_blank" rel="noopener noreferrer" class="webeta-link">webeta</a>'
+                  : '© 2026 CAVORA Luxury Boutique. All rights reserved · Designed by <a href="https://webeta.ir" target="_blank" rel="noopener noreferrer" class="webeta-link">webeta</a>'
               }
             </p>
           </div>
@@ -519,7 +518,7 @@
     panel.innerHTML = `
       <div class="container mega-menu__grid">
         <div class="mega-menu__col-cats">
-          <p class="mega-menu__label">${type === 'gifts' ? t({ fa: 'مجموعه‌های هدیه ولورا', en: 'Curated Gifting' }) : t({ fa: 'دسته‌بندی محصولات', en: 'Browse Categories' })}</p>
+          <p class="mega-menu__label">${type === 'gifts' ? t({ fa: 'مجموعه‌های هدیه کاوورا', en: 'Curated Gifting' }) : t({ fa: 'دسته‌بندی محصولات', en: 'Browse Categories' })}</p>
           <ul class="mega-menu__list">${linksHTML}</ul>
         </div>
         <div class="mega-menu__col-feat">
@@ -542,7 +541,7 @@
             <img src="${type === 'gifts' ? 'assets/images/velora_gift_collection_1797189796384.jpg' : 'assets/images/velora_hero_showcase_1797189793063.jpg'}" alt="Promo" style="width:100%;height:100%;object-fit:cover;opacity:0.8;">
             <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,21,14,0.9),transparent);"></div>
             <div style="position:absolute;inset-inline:0;bottom:0;padding:1rem;color:#FFF8F0;">
-              <p style="margin:0;font-size:0.72rem;color:#D8AE70;">${type === 'gifts' ? t({ fa: 'تشریفات هدیه‌دادن', en: 'VELORA Concierge' }) : t({ fa: 'کالکشن ویژه فصل', en: 'Seasonal Curation' })}</p>
+              <p style="margin:0;font-size:0.72rem;color:#D8AE70;">${type === 'gifts' ? t({ fa: 'تشریفات هدیه‌دادن', en: 'CAVORA Concierge' }) : t({ fa: 'کالکشن ویژه فصل', en: 'Seasonal Curation' })}</p>
               <p style="margin:0.2rem 0 0;font-size:0.9rem;font-weight:700;">${type === 'gifts' ? t({ fa: 'پک‌های هدیه با مهر طلایی', en: 'Wax-Sealed Gift Boxes' }) : t({ fa: 'شکلات دست‌ساز و قهوه', en: 'Atelier Chocolate & Roast' })}</p>
             </div>
           </a>
@@ -608,8 +607,8 @@
         <a href="index.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'خانه', en: 'Home' })}</a>
         <a href="products.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'فروشگاه و محصولات', en: 'Shop All' })}</a>
         <a href="gifts.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'سوغات و هدایا', en: 'Souvenirs & Gifts' })}</a>
-        <a href="about.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'درباره ما', en: 'About VELORA' })}</a>
-        <a href="journal.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'مجله ولورا', en: 'Journal' })}</a>
+        <a href="about.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'درباره ما', en: 'About CAVORA' })}</a>
+        <a href="journal.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'مجله کاوورا', en: 'Journal' })}</a>
         <a href="faq.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'سوالات متداول', en: 'FAQ' })}</a>
         <a href="contact.html" style="padding:0.65rem 0.75rem;border-radius:0.65rem;background:rgba(69,37,20,0.45);font-weight:600;">${t({ fa: 'تماس با ما', en: 'Contact Us' })}</a>
       </div>
@@ -639,7 +638,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:#28150E;color:#FFF8F0;">
         <div style="display:flex;align-items:center;gap:0.5rem;">
           ${ICONS.bag}
-          <strong style="font-size:0.95rem;">${t({ fa: 'سبد خرید ولورا', en: 'Shopping Bag' })}</strong>
+          <strong style="font-size:0.95rem;">${t({ fa: 'سبد خرید کاوورا', en: 'Shopping Bag' })}</strong>
           <span style="font-size:0.75rem;color:#D8AE70;" class="tabular-nums">(${toLocalDigits(totalCount)})</span>
         </div>
         <button type="button" id="cart-close-btn" class="icon-btn-dark" aria-label="Close">${ICONS.close}</button>
@@ -1592,7 +1591,7 @@
         if (heroCrumb) heroCrumb.textContent = t(activeCat.name);
       } else {
         heroImg.src = 'assets/images/velora_shop_boutique_banner_1797192473996.jpg';
-        heroTitle.textContent = t({ fa: 'کلکسیون کامل فروشگاه ولورا', en: 'The VELORA Boutique Collection' });
+        heroTitle.textContent = t({ fa: 'کلکسیون کامل فروشگاه کاوورا', en: 'The CAVORA Boutique Collection' });
         heroSub.textContent = t({
           fa: 'مجموعه‌ای دست‌چین از شکلات‌های دست‌ساز تک‌خاستگاه، قهوه‌های تخصصی برشته‌شده، سوغاتی‌های اصیل ایرانی و پک‌های هدیه تشریفاتی.',
           en: 'Explore single-origin chocolates, small-batch roasted coffee, artisan Iranian keepsakes, and bespoke gift hampers.',
@@ -1842,7 +1841,7 @@
       </div>
 
       <div style="margin-top:3.5rem;">
-        <h2 class="font-editorial" style="font-size:1.65rem;font-weight:700;color:#38251B;margin-bottom:1.25rem;">${t({ fa: 'محصولات مشابه ولورا', en: 'You May Also Delight In' })}</h2>
+        <h2 class="font-editorial" style="font-size:1.65rem;font-weight:700;color:#38251B;margin-bottom:1.25rem;">${t({ fa: 'محصولات مشابه کاوورا', en: 'You May Also Delight In' })}</h2>
         <div id="pd-related-grid" class="grid-4">
           ${DATA.products.filter((p) => p.id !== product.id).slice(0, 4).map(productCardHTML).join('')}
         </div>
@@ -1956,8 +1955,8 @@
       const qty = document.getElementById('corp-qty')?.value || '25';
       const msg =
         state.lang === 'fa'
-          ? `سلام تیم سازمانی ولورا 🎁\nدرخواست مشاوره سفارش سازمانی:\nشرکت/مجموعه: ${comp || 'مشخص نشده'}\nتعداد تقریبی پک: ${qty}`
-          : `Hello VELORA Corporate Concierge,\nInquiry from: ${comp || 'Company'}\nEstimated Boxes: ${qty}`;
+          ? `سلام تیم سازمانی کاوورا 🎁\nدرخواست مشاوره سفارش سازمانی:\nشرکت/مجموعه: ${comp || 'مشخص نشده'}\nتعداد تقریبی پک: ${qty}`
+          : `Hello CAVORA Corporate Concierge,\nInquiry from: ${comp || 'Company'}\nEstimated Boxes: ${qty}`;
       openTelegramWithText(msg);
     });
   }
@@ -1986,8 +1985,8 @@
       const msg = (document.getElementById('c-msg')?.value || '').trim();
       const text =
         state.lang === 'fa'
-          ? `سلام پشتیبانی ولورا 🍫\nنام: ${name || '-'}\nموضوع: ${subj || 'مشاوره و سفارش'}\nپیام: ${msg || 'سلام، برای سفارش راهنمایی می‌خواهم.'}`
-          : `Hello VELORA Support,\nName: ${name || '-'}\nSubject: ${subj || 'Inquiry'}\nMessage: ${msg || 'Hello!'}`;
+          ? `سلام پشتیبانی کاوورا 🍫\nنام: ${name || '-'}\nموضوع: ${subj || 'مشاوره و سفارش'}\nپیام: ${msg || 'سلام، برای سفارش راهنمایی می‌خواهم.'}`
+          : `Hello CAVORA Support,\nName: ${name || '-'}\nSubject: ${subj || 'Inquiry'}\nMessage: ${msg || 'Hello!'}`;
       openTelegramWithText(text);
     });
   }

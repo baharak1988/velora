@@ -1,16 +1,16 @@
 /* ==========================================================================
-   VELORA — Bilingual Catalog & Editorial Data (Pure Vanilla JS)
+   CAVORA — Bilingual Catalog & Editorial Data (Pure Vanilla JS)
    ========================================================================== */
 
 window.VELORA_DATA = {
-  telegramUsername: 'velora_cofee_bot',
+  telegramUsername: 'cavora_bot',
 
   categories: [
     {
       slug: 'chocolate',
       name: { fa: 'شکلات‌های لوکس', en: 'Luxury Chocolates' },
       shortTagline: { fa: 'لذت در هر تکه', en: 'Indulgence in every bite' },
-      heroTitle: { fa: 'هنر شکلات‌سازی دست‌ساز ولورا', en: 'The Art of Artisanal Chocolate' },
+      heroTitle: { fa: 'هنر شکلات‌سازی دست‌ساز کاوورا', en: 'The Art of Artisanal Chocolate' },
       heroSubtitle: {
         fa: 'تک‌خاستگاه‌های کمیاب، پرالین‌های فندقی و ترافل‌های مزین به ورق طلای خوراکی',
         en: 'Single-origin dark bars, roasted hazelnut pralines, and 24k gold-dusted truffles',
@@ -24,7 +24,7 @@ window.VELORA_DATA = {
       shortTagline: { fa: 'عطر و طعم بی‌نظیر', en: 'Aroma of pure craft' },
       heroTitle: { fa: 'دانه‌های تخصصی رست‌شده برای لحظه‌های ناب', en: 'Small-Batch Roasted Arabica & Espresso' },
       heroSubtitle: {
-        fa: 'عربیکای تک‌خاستگاه ارتفاعات اتیوپی و کلمبیا، برشته‌شده با پروفیل اختصاصی ولورا',
+        fa: 'عربیکای تک‌خاستگاه ارتفاعات اتیوپی و کلمبیا، برشته‌شده با پروفیل اختصاصی کاوورا',
         en: 'High-altitude Arabica harvests from Ethiopia & Colombia, freshly micro-roasted weekly',
       },
       image: 'assets/images/velora_specialty_coffee_1797189793757.jpg',
@@ -46,7 +46,7 @@ window.VELORA_DATA = {
       slug: 'gifts',
       name: { fa: 'پک‌های هدیه', en: 'Luxury Gift Boxes' },
       shortTagline: { fa: 'هدیه‌ای خاص برای عزیزانتان', en: 'Wrapped in pure elegance' },
-      heroTitle: { fa: 'مجموعه جعبه‌های هدیه تشریفاتی ولورا', en: 'Bespoke Gift Hampers & Keepsake Boxes' },
+      heroTitle: { fa: 'مجموعه جعبه‌های هدیه تشریفاتی کاوورا', en: 'Bespoke Gift Hampers & Keepsake Boxes' },
       heroSubtitle: {
         fa: 'ترکیب هنرمندانه شکلات، قهوه تخصصی و سوغاتی‌های منتخب با روبان ساتن طلایی',
         en: 'Thoughtfully composed assortments dressed in signature chocolate boxes & gold satin',
@@ -71,17 +71,17 @@ window.VELORA_DATA = {
   products: [
     {
       id: 'vel-01',
-      slug: 'velora-luxury-chocolate-box',
+      slug: 'cavora-luxury-chocolate-box',
       category: 'chocolate',
-      brand: 'VELORA Atelier',
-      name: { fa: 'جعبه شکلات لوکس ولورا', en: 'VELORA Signature Chocolate Box' },
+      brand: 'CAVORA Atelier',
+      name: { fa: 'جعبه شکلات لوکس کاوورا', en: 'CAVORA Signature Chocolate Box' },
       shortDesc: {
         fa: 'مجموعه ۲۴ عددی ترافل و پرالین دست‌ساز با ورق طلای خوراکی',
         en: '24-piece hand-tempered truffles & hazelnut pralines with 24k gold dust',
       },
       fullDesc: {
-        fa: 'جعبه شکلات لوکس ولورا، گلچینی از ۲۴ ترافل و پرالین دست‌ساز با ترکیب کاکائوی ۷۵٪ اکوادور، مغز فندق کاراملی‌شده، گاناش زعفران و هل سبز است که در جعبه‌ای نفیس با روبان ساتن طلایی تقدیم می‌شود.',
-        en: 'Our flagship 24-piece assortment showcases the pinnacle of the VELORA Chocolate Atelier with Ecuadorian 75% dark ganaches, hazelnut pralines, and saffron truffles.',
+        fa: 'جعبه شکلات لوکس کاوورا، گلچینی از ۲۴ ترافل و پرالین دست‌ساز با ترکیب کاکائوی ۷۵٪ اکوادور، مغز فندق کاراملی‌شده، گاناش زعفران و هل سبز است که در جعبه‌ای نفیس با روبان ساتن طلایی تقدیم می‌شود.',
+        en: 'Our flagship 24-piece assortment showcases the pinnacle of the CAVORA Chocolate Atelier with Ecuadorian 75% dark ganaches, hazelnut pralines, and saffron truffles.',
       },
       priceToman: 2990000,
       priceUsd: 58,
@@ -124,7 +124,7 @@ window.VELORA_DATA = {
       id: 'vel-02',
       slug: 'handmade-stuffed-nut-chocolate',
       category: 'chocolate',
-      brand: 'VELORA Atelier',
+      brand: 'CAVORA Atelier',
       name: { fa: 'شکلات دست‌ساز مغزدار', en: 'Artisan Hazelnut & Pistachio Pralines' },
       shortDesc: {
         fa: 'ترافل‌های دست‌ساز با مغز کامل فندق و پسته برشته‌شده در روکش شکلات تلخ',
@@ -164,16 +164,16 @@ window.VELORA_DATA = {
     },
     {
       id: 'vel-03',
-      slug: 'velora-reserve-espresso',
+      slug: 'cavora-reserve-espresso',
       category: 'coffee',
-      brand: 'VELORA Roast',
-      name: { fa: 'قهوه اسپرسو ممتاز ولورا', en: 'VELORA Reserve Espresso Blend' },
+      brand: 'CAVORA Roast',
+      name: { fa: 'قهوه اسپرسو ممتاز کاوورا', en: 'CAVORA Reserve Espresso Blend' },
       shortDesc: {
         fa: '۱۰۰٪ عربیکای تخصصی با نت‌های شکلات تلخ، کارامل و کرمای مخملی',
         en: '100% Specialty Arabica roasted medium-dark with dark cocoa & caramel crema',
       },
       fullDesc: {
-        fa: 'ترکیب اختصاصی اسپرسو ممتاز ولورا حاصل برشته‌کاری دقیق دانه‌های عربیکای کلمبیا و برزیل با بدنه غنی و رایحه ماندگار فندق و شکلات تلخ است.',
+        fa: 'ترکیب اختصاصی اسپرسو ممتاز کاوورا حاصل برشته‌کاری دقیق دانه‌های عربیکای کلمبیا و برزیل با بدنه غنی و رایحه ماندگار فندق و شکلات تلخ است.',
         en: 'Micro-roasted for expressive espresso extraction with syrupy mouthfeel, dense golden crema, and notes of bittersweet cocoa.',
       },
       priceToman: 1690000,
@@ -210,14 +210,14 @@ window.VELORA_DATA = {
       id: 'vel-04',
       slug: 'chocolate-coffee-gift-box',
       category: 'gifts',
-      brand: 'VELORA Atelier',
+      brand: 'CAVORA Atelier',
       name: { fa: 'پک هدیه شکلات و قهوه', en: 'Grand Chocolate & Coffee Gift Set' },
       shortDesc: {
         fa: 'پکیج لوکس شامل جعبه شکلات دست‌ساز، قهوه اسپرسو ممتاز و کارت تبریک موم‌مهر',
         en: 'Curated velvet box featuring artisan chocolates, Reserve Espresso & wax-sealed card',
       },
       fullDesc: {
-        fa: 'پک هدیه امضای ولورا، انتخابی بی‌نقص برای قدردانی از عزیزان و مدیران؛ شامل قهوه عربیکا، جعبه ۱۶ عددی ترافل شکلات دست‌ساز و کارت تبریک با مهر مومی طلایی.',
+        fa: 'پک هدیه امضای کاوورا، انتخابی بی‌نقص برای قدردانی از عزیزان و مدیران؛ شامل قهوه عربیکا، جعبه ۱۶ عددی ترافل شکلات دست‌ساز و کارت تبریک با مهر مومی طلایی.',
         en: 'Designed for executive appreciation and personal milestones: includes Reserve Espresso, 16-piece artisan chocolates, and calligraphy greeting card.',
       },
       priceToman: 3490000,
@@ -254,14 +254,14 @@ window.VELORA_DATA = {
       id: 'vel-05',
       slug: 'persian-heritage-souvenir-box',
       category: 'souvenirs',
-      brand: 'VELORA Heritage',
+      brand: 'CAVORA Heritage',
       name: { fa: 'پک سوغاتی ایرانی', en: 'Persian Heritage Souvenir Box' },
       shortDesc: {
         fa: 'ترکیب فاخر زعفران سرگل خراسان، گز پسته اصفهان و جعبه میناکاری دست‌ساز',
         en: 'Ornate Minakari keepsake box with Khorasan saffron, pistachio Gaz & saffron candy',
       },
       fullDesc: {
-        fa: 'باکس سوغاتی لاکچری ولورا، روایتگر فرهنگ مهمان‌نوازی ایرانی شامل جعبه میناکاری اصفهان، یک مثقال زعفران سرگل صادراتی، گز پسته و نبات زعفرانی است.',
+        fa: 'باکس سوغاتی لاکچری کاوورا، روایتگر فرهنگ مهمان‌نوازی ایرانی شامل جعبه میناکاری اصفهان، یک مثقال زعفران سرگل صادراتی، گز پسته و نبات زعفرانی است.',
         en: 'Museum-worthy celebration of Persian craftsmanship: Isfahan Minakari tin, Grade-A saffron, pistachio Gaz, and saffron rock candy.',
       },
       priceToman: 2490000,
@@ -295,9 +295,9 @@ window.VELORA_DATA = {
     },
     {
       id: 'vel-06',
-      slug: 'velora-gourmet-nuts-dried-fruits',
+      slug: 'cavora-gourmet-nuts-dried-fruits',
       category: 'gourmet',
-      brand: 'VELORA Heritage',
+      brand: 'CAVORA Heritage',
       name: { fa: 'آجیل و خشکبار ویژه', en: 'Royal Saffron Pistachios & Caramelized Nuts' },
       shortDesc: {
         fa: 'مخلوط دست‌چین پسته زعفرانی، بادام کاراملی و میوه خشک استوایی در قوطی فلزی',
@@ -333,7 +333,7 @@ window.VELORA_DATA = {
       id: 'vel-07',
       slug: 'artisan-dark-chocolate-bars',
       category: 'chocolate',
-      brand: 'VELORA Atelier',
+      brand: 'CAVORA Atelier',
       name: { fa: 'شکلات تلخ دست‌ساز', en: '75% Single-Origin Dark Chocolate Trio' },
       shortDesc: {
         fa: 'سه تخته شکلات تلخ ۷۵٪ تک‌خاستگاه با بسته‌بندی فویل طلایی دست‌مهر',
@@ -373,7 +373,7 @@ window.VELORA_DATA = {
       id: 'vel-08',
       slug: 'specialty-pour-over-coffee',
       category: 'coffee',
-      brand: 'VELORA Roast',
+      brand: 'CAVORA Roast',
       name: { fa: 'قهوه دمی تخصصی', en: 'Ethiopia Yirgacheffe Pour-Over Coffee' },
       shortDesc: {
         fa: 'رست لایت-مدیوم ویژه V60 و کمکس با عطر یاس، هلو و عسل شکوفه',
@@ -404,7 +404,7 @@ window.VELORA_DATA = {
       id: 'vel-09',
       slug: 'chocolate-dipped-orangettes',
       category: 'gourmet',
-      brand: 'VELORA Atelier',
+      brand: 'CAVORA Atelier',
       name: { fa: 'پوست پرتقال شکلاتی دست‌ساز', en: 'Dark Chocolate Candied Orangettes' },
       shortDesc: {
         fa: 'نوارهای معطر پوست پرتقال کاراملی با روکش شکلات تلخ ۷۰٪',
@@ -432,7 +432,7 @@ window.VELORA_DATA = {
       id: 'vel-10',
       slug: 'khorasan-crimson-saffron-crystal',
       category: 'souvenirs',
-      brand: 'VELORA Heritage',
+      brand: 'CAVORA Heritage',
       name: { fa: 'زعفران سرگل ممتاز در ظرف کریستال', en: 'Crimson Saffron Reserve in Crystal Jar' },
       shortDesc: {
         fa: 'زعفران یک مثقالی سرگل صادراتی خراسان در شیشه کریستال با درب میناکاری',
@@ -465,7 +465,7 @@ window.VELORA_DATA = {
       id: 'vel-11',
       slug: 'ivory-ribbon-corporate-hamper',
       category: 'gifts',
-      brand: 'VELORA Atelier',
+      brand: 'CAVORA Atelier',
       name: { fa: 'باکس تشریفاتی عاج و شکلات', en: 'Ivory Satin Executive Hamper' },
       shortDesc: {
         fa: 'هدیه رسمی دو طبقه شامل شکلات تلخ، قهوه دمی، آجیل ویژه و شمع معطر',
@@ -499,14 +499,14 @@ window.VELORA_DATA = {
       id: 'vel-12',
       slug: 'seasonal-nowruz-velvet-collection',
       category: 'gifts',
-      brand: 'VELORA Heritage',
+      brand: 'CAVORA Heritage',
       name: { fa: 'کالکشن فصلی شکوفه و کاکائو', en: 'Seasonal Blossom & Cacao Gift Edition' },
       shortDesc: {
-        fa: 'ست محدود فصلی با شکلات گل‌سرخ، گز پسته و قهوه ترک ممتاز ولورا',
+        fa: 'ست محدود فصلی با شکلات گل‌سرخ، گز پسته و قهوه ترک ممتاز کاوورا',
         en: 'Limited seasonal edition uniting rose-petal truffles, pistachio Gaz & fine roast coffee',
       },
       fullDesc: {
-        fa: 'کلکسیون فصلی ولورا ادای احترامی به عطر بهار ایران و شکلات لوکس؛ ترکیبی از ترافل‌های گل محمدی، گز پسته و قهوه معطر به هل سبز.',
+        fa: 'کلکسیون فصلی کاوورا ادای احترامی به عطر بهار ایران و شکلات لوکس؛ ترکیبی از ترافل‌های گل محمدی، گز پسته و قهوه معطر به هل سبز.',
         en: 'Seasonal tribute blending Damask rose truffles, artisan pistachio nougat, and cardamom coffee.',
       },
       priceToman: 3190000,
@@ -592,7 +592,7 @@ window.VELORA_DATA = {
       image: 'assets/images/velora_persian_souvenirs_1797189794871.jpg',
       body: {
         fa: [
-          'سوغات در فرهنگ ایرانی بخشی از عطر، هنر و مهمان‌نوازی یک سرزمین است که با استانداردهای بسته‌بندی مدرن ولورا هم‌سفر شایسته پروازهای بین‌المللی می‌شود.',
+          'سوغات در فرهنگ ایرانی بخشی از عطر، هنر و مهمان‌نوازی یک سرزمین است که با استانداردهای بسته‌بندی مدرن کاوورا هم‌سفر شایسته پروازهای بین‌المللی می‌شود.',
         ],
         en: [
           'In Persian culture, a souvenir is a vessel of hospitality—now presented in protective travel-ready luxury boxes.',
@@ -625,9 +625,9 @@ window.VELORA_DATA = {
   faqs: [
     {
       category: 'ordering',
-      question: { fa: 'چگونه می‌توانم سفارش خود را در ولورا (یا از طریق تلگرام) ثبت کنم؟', en: 'How can I place an order on VELORA or via Telegram?' },
+      question: { fa: 'چگونه می‌توانم سفارش خود را در کاوورا (یا از طریق تلگرام) ثبت کنم؟', en: 'How can I place an order on CAVORA or via Telegram?' },
       answer: {
-        fa: 'محصولات مورد نظر را به سبد خرید اضافه کنید و در منوی سبد خرید دکمه «سفارش فوری در تلگرام» را بزنید تا لیست کامل سفارش به‌صورت خودکار برای پشتیبانی ولورا ارسال شود. همچنین از صفحه هر محصول نیز امکان ثبت سفارش مستقیم در تلگرام وجود دارد.',
+        fa: 'محصولات مورد نظر را به سبد خرید اضافه کنید و در منوی سبد خرید دکمه «سفارش فوری در تلگرام» را بزنید تا لیست کامل سفارش به‌صورت خودکار برای پشتیبانی کاوورا ارسال شود. همچنین از صفحه هر محصول نیز امکان ثبت سفارش مستقیم در تلگرام وجود دارد.',
         en: 'Add items to your bag and click "Order via Telegram" inside the cart drawer—your itemized list is pre-filled automatically.',
       },
     },
@@ -635,7 +635,7 @@ window.VELORA_DATA = {
       category: 'ordering',
       question: { fa: 'آیا امکان سفارش سازمانی و تیراژ بالا وجود دارد؟', en: 'Do you accept corporate or bulk gift orders?' },
       answer: {
-        fa: 'بله؛ بخش هدایای سازمانی ولورا بسته‌های سفارشی با درج لوگو و پیام اختصاصی شما را برای حداقل ۱۰ پک به بالا آماده می‌کند.',
+        fa: 'بله؛ بخش هدایای سازمانی کاوورا بسته‌های سفارشی با درج لوگو و پیام اختصاصی شما را برای حداقل ۱۰ پک به بالا آماده می‌کند.',
         en: 'Yes, our Corporate Concierge prepares custom gold-foiled hampers starting from 10 boxes.',
       },
     },
@@ -659,7 +659,7 @@ window.VELORA_DATA = {
       category: 'quality',
       question: { fa: 'دانه‌های قهوه چه زمانی برشته‌کاری می‌شوند؟', en: 'How fresh are the coffee beans?' },
       answer: {
-        fa: 'برشته‌کاری قهوه‌های ولورا به‌صورت هفتگی در کارگاه اختصاصی انجام می‌شود و تاریخ دقیق رست روی هر بسته درج می‌گردد.',
+        fa: 'برشته‌کاری قهوه‌های کاوورا به‌صورت هفتگی در کارگاه اختصاصی انجام می‌شود و تاریخ دقیق رست روی هر بسته درج می‌گردد.',
         en: 'Micro-roasted fresh weekly with exact roast date stamped on every valve pouch.',
       },
     },
