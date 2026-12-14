@@ -64,10 +64,14 @@
               </p>
 
               <div class="hero-actions">
-                <a href="products.html" class="btn-gold">
-                  <span data-i18n-fa="اکنون خرید کنید" data-i18n-en="Shop Now">اکنون خرید کنید</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-                </a>
+                <div class="hero-burn-wrap" id="hero-burn-wrap">
+                  <a href="products.html" class="btn-gold hero-burn-btn" id="hero-burn-cta">
+                    <span class="hero-burn-btn__char" aria-hidden="true"></span>
+                    <span class="hero-burn-btn__label" data-i18n-fa="اکنون خرید کنید" data-i18n-en="Shop Now">اکنون خرید کنید</span>
+                    <svg class="hero-burn-btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                  </a>
+                  <canvas id="hero-burn-canvas" class="hero-burn-canvas" aria-hidden="true"></canvas>
+                </div>
               </div>
 
               <div class="scroll-mouse" aria-hidden="true">

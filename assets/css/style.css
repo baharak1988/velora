@@ -615,7 +615,6 @@ body[data-page="home"] .site-header.is-hero-transparent .site-header__bar {
   height: 100svh;
   min-height: 540px;
   overflow: hidden;
-  perspective: 1200px;
   display: flex;
   align-items: flex-start;
   padding-top: 5.5rem;
@@ -632,10 +631,9 @@ body[data-page="home"] .site-header.is-hero-transparent .site-header__bar {
 
 .hero-3d-stage {
   position: absolute;
-  inset: -2.5%;
-  width: 105%;
-  height: 105%;
-  transform-style: preserve-3d;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
   transform-origin: center center;
   will-change: transform;
   pointer-events: none;
@@ -648,9 +646,6 @@ body[data-page="home"] .site-header.is-hero-transparent .site-header__bar {
   object-fit: cover;
   object-position: center center;
   display: block;
-}
-.hero-home__video {
-  filter: contrast(1.04) saturate(1.06);
 }
 
 .hero-home__scrim {
@@ -737,6 +732,58 @@ body[data-page="home"] .site-header.is-hero-transparent .site-header__bar {
 @media (min-width: 1024px) {
   .hero-brand-title { font-size: 3.75rem; margin-bottom: 0.85rem; }
   .hero-main-title { font-size: 3rem; }
+}
+
+/* Self-Destructing Burning Note CTA */
+.hero-burn-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-burn-btn {
+  position: relative;
+  z-index: 2;
+  padding: 0.72rem 1.45rem;
+  gap: 0.6rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(180deg, #F6E2C4 0%, #DFB87A 42%, #C4904B 100%);
+  border: 1px solid rgba(255, 226, 178, 0.72);
+  box-shadow: 0 12px 28px rgba(24, 10, 5, 0.42), inset 0 1px 0 rgba(255, 250, 240, 0.65);
+  will-change: clip-path, opacity;
+  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease, opacity 0.25s ease;
+}
+.hero-burn-btn:hover {
+  box-shadow: 0 14px 32px rgba(255, 115, 28, 0.28), 0 0 18px rgba(255, 150, 50, 0.24);
+}
+.hero-burn-btn.is-burning {
+  pointer-events: auto;
+  transform: none !important;
+}
+.hero-burn-btn.is-burned {
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-burn-btn__char {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 10% 50%, rgba(255, 110, 20, 0.26), transparent 60%);
+  transition: opacity 0.25s ease;
+}
+.hero-burn-btn:hover .hero-burn-btn__char,
+.hero-burn-btn.is-burning .hero-burn-btn__char {
+  opacity: 1;
+}
+.hero-burn-canvas {
+  position: absolute;
+  left: -76px;
+  top: -128px;
+  width: calc(100% + 152px);
+  height: calc(100% + 186px);
+  pointer-events: none;
+  z-index: 6;
 }
 
 .scroll-mouse {

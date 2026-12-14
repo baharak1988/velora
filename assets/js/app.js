@@ -891,6 +891,9 @@
     // 4. 3D Scroll-Driven Edge-to-Edge Hero Video (Zero-Lag All-Iframe Scrub)
     initHeroScrollVideo();
 
+    // 5. Self-Destructing Burning Note CTA ("Shop Now")
+    initHeroBurnButton();
+
     // Story Modal triggers (responsive video: 1 for desktop, 2 for mobile)
     const storyModal = document.getElementById('story-modal');
     const storyVideo = document.getElementById('story-modal-video');
@@ -929,6 +932,409 @@
       if (e.key === 'Escape' && storyModal?.classList.contains('is-open')) {
         closeStoryVideo();
       }
+    });
+  }
+
+  function initHeroBurnButton() {
+    const wrap = document.getElementById('hero-burn-wrap');
+    const btn = document.getElementById('hero-burn-cta');
+    const canvas = document.getElementById('hero-burn-canvas');
+    if (!wrap || !btn || !canvas || btn.dataset.burnInit === '1') return;
+    btn.dataset.burnInit = '1';
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const PAD_X = 76;
+    const PAD_TOP = 128;
+    const PAD_BOTTOM = 58;
+    const BURN_DURATION = 2400; // ms
+    const TAIL_DURATION = 420;  // ms after full burn for final smoke/flakes before redirect
+
+    let btnW = 0;
+    let btnH = 0;
+    let dpr = 1;
+    let mode = 'idle'; // 'idle' | 'hover' | 'burning' | 'done'
+    let burnStart = 0;
+    let lastTs = 0;
+    let rafId = null;
+    let navigated = false;
+    const smokes = [];
+    const flakes = [];
+    const sparks = [];
+
+    function syncCanvasSize() {
+      btnW = btn.offsetWidth || 210;
+      btnH = btn.offsetHeight || 48;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = btnW + PAD_X * 2;
+      const ch = btnH + PAD_TOP + PAD_BOTTOM;
+      if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+      }
+    }
+
+    function smoothstep(a, b, x) {
+      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function jaggedOffset(y, timeSec, ampScale) {
+      return (
+        (Math.sin(y * 0.27 + timeSec * 9.5) * 5.2 +
+          Math.sin(y * 0.64 - timeSec * 14.0) * 3.1 +
+          Math.cos(y * 1.18 + timeSec * 6.2) * 1.8) *
+        ampScale
+      );
+    }
+
+    function spawnSmoke(x, y, warmBias) {
+      smokes.push({
+        x: x + (Math.random() - 0.5) * 8,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: (Math.random() - 0.5) * 20,
+        vy: -(24 + Math.random() * 42),
+        r: 5 + Math.random() * 5,
+        grow: 18 + Math.random() * 18,
+        age: 0,
+        life: 0.75 + Math.random() * 0.75,
+        curlFreq: 1.5 + Math.random() * 2.5,
+        curlPhase: Math.random() * Math.PI * 2,
+        warmBias,
+      });
+    }
+
+    function spawnFlake(x, y, burnSign) {
+      const verts = [];
+      const sides = 4 + Math.floor(Math.random() * 3);
+      const baseR = 2.6 + Math.random() * 4.2;
+      for (let i = 0; i < sides; i++) {
+        const ang = (i / sides) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+        const rad = baseR * (0.55 + Math.random() * 0.65);
+        verts.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad });
+      }
+      flakes.push({
+        x,
+        y,
+        vx: -burnSign * (10 + Math.random() * 28) + (Math.random() - 0.5) * 18,
+        vy: -18 - Math.random() * 32,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 11,
+        verts,
+        age: 0,
+        life: 0.65 + Math.random() * 0.65,
+      });
+    }
+
+    function spawnSpark(x, y) {
+      sparks.push({
+        x: x + (Math.random() - 0.5) * 5,
+        y: y + (Math.random() - 0.5) * 5,
+        vx: (Math.random() - 0.5) * 42,
+        vy: -(28 + Math.random() * 58),
+        size: 1.2 + Math.random() * 2.1,
+        age: 0,
+        life: 0.35 + Math.random() * 0.45,
+      });
+    }
+
+    function updateAndDrawParticles(dt, timeSec) {
+      for (let i = smokes.length - 1; i >= 0; i--) {
+        const s = smokes[i];
+        s.age += dt;
+        if (s.age >= s.life) {
+          smokes.splice(i, 1);
+          continue;
+        }
+        const t = s.age / s.life;
+        s.x += (s.vx + Math.sin(timeSec * s.curlFreq + s.curlPhase) * 16) * dt;
+        s.y += s.vy * dt;
+        s.vy *= 1 - 0.45 * dt;
+        const radius = s.r + s.grow * Math.pow(t, 0.8);
+        const alpha = Math.sin(t * Math.PI) * (0.42 + s.warmBias * 0.14);
+
+        const grad = ctx.createRadialGradient(s.x, s.y, radius * 0.08, s.x, s.y, radius);
+        const warm = Math.max(0, 1 - t * 2.5) * s.warmBias;
+        const rCol = 255;
+        const gCol = Math.round(252 - warm * 16);
+        const bCol = Math.round(248 - warm * 38);
+        grad.addColorStop(0, `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(250, 248, 244, ${(alpha * 0.6).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = flakes.length - 1; i >= 0; i--) {
+        const f = flakes[i];
+        f.age += dt;
+        if (f.age >= f.life) {
+          flakes.splice(i, 1);
+          continue;
+        }
+        const t = f.age / f.life;
+        f.vy += 68 * dt;
+        f.x += (f.vx + Math.sin(timeSec * 5 + i) * 14) * dt;
+        f.y += f.vy * dt;
+        f.rot += f.vRot * dt;
+
+        const heat = Math.max(0, 1 - t * 2.5);
+        const alpha = 1 - smoothstep(0.65, 1, t);
+
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        f.verts.forEach((v, idx) => (idx === 0 ? ctx.moveTo(v.x, v.y) : ctx.lineTo(v.x, v.y)));
+        ctx.closePath();
+        ctx.fillStyle = heat > 0.25 ? '#2B1309' : '#261D19';
+        ctx.fill();
+        if (heat > 0.05) {
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = `rgba(255, ${Math.round(95 + heat * 115)}, 24, ${heat.toFixed(2)})`;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.age += dt;
+        if (sp.age >= sp.life) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        const t = sp.age / sp.life;
+        sp.x += (sp.vx + Math.sin(timeSec * 12 + i) * 20) * dt;
+        sp.y += sp.vy * dt;
+        const alpha = 1 - t;
+        ctx.fillStyle = `rgba(255, ${Math.round(140 + (1 - t) * 105)}, 40, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * (1 - t * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawFlameEdgeAndClip(progress, timeSec) {
+      const isRtl = document.documentElement.dir === 'rtl';
+      // In RTL, "end" is left (x=0), sweeps to right (x=btnW); in LTR, "end" is right (x=btnW), sweeps to left (x=0).
+      const burnSign = isRtl ? 1 : -1;
+      const startX = isRtl ? -8 : btnW + 8;
+      const endX = isRtl ? btnW + 10 : -10;
+      const baseX = startX + (endX - startX) * progress;
+
+      const STEPS = 20;
+      const ampScale = progress <= 0.02 ? 0.35 : Math.sin(Math.min(1, progress) * Math.PI) * 1.15 + 0.35;
+      const edgePts = [];
+
+      for (let i = 0; i <= STEPS; i++) {
+        const y = (i / STEPS) * btnH;
+        const x = baseX + burnSign * jaggedOffset(y, timeSec, ampScale);
+        edgePts.push({ x, y });
+      }
+
+      // Apply exact live jagged clip-path to the button
+      const polyPts = [];
+      for (let i = 0; i < edgePts.length; i++) {
+        const cx = Math.max(0, Math.min(btnW, edgePts[i].x));
+        polyPts.push(`${cx.toFixed(1)}px ${edgePts[i].y.toFixed(1)}px`);
+      }
+      if (isRtl) {
+        polyPts.push(`${btnW}px ${btnH}px`, `${btnW}px 0px`);
+      } else {
+        polyPts.push(`0px ${btnH}px`, `0px 0px`);
+      }
+      btn.style.clipPath = `polygon(${polyPts.join(', ')})`;
+
+      // Draw glowing char & jagged flames along the burning front
+      const visibleEdge = edgePts.filter((pt) => pt.x >= -6 && pt.x <= btnW + 6);
+      if (!visibleEdge.length) return;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(PAD_X - 6, PAD_TOP - 4, btnW + 12, btnH + 8);
+      ctx.clip();
+
+      // 1) Blistered charcoal rim
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      edgePts.forEach((pt, idx) => {
+        const gx = PAD_X + pt.x;
+        const gy = PAD_TOP + pt.y;
+        idx === 0 ? ctx.moveTo(gx, gy) : ctx.lineTo(gx, gy);
+      });
+      ctx.lineWidth = 11;
+      ctx.strokeStyle = 'rgba(22, 9, 4, 0.92)';
+      ctx.stroke();
+
+      // 2) Molten amber-orange glowing char
+      ctx.shadowColor = '#FF5400';
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = '#E8590C';
+      ctx.stroke();
+
+      // 3) White-gold incandescent core
+      ctx.shadowBlur = 6;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#FFF3BF';
+      ctx.stroke();
+      ctx.restore();
+
+      // 4) Jagged animated flame tongues outside clip
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < visibleEdge.length; i += 2) {
+        const pt = visibleEdge[i];
+        const fx = PAD_X + pt.x;
+        const fy = PAD_TOP + pt.y;
+        const fh = (14 + Math.sin(timeSec * 17 + i * 1.9) * 8 + Math.random() * 7) * (0.65 + ampScale * 0.4);
+        const sway = Math.sin(timeSec * 12 + i) * 5;
+
+        const fGrad = ctx.createLinearGradient(fx, fy + 4, fx + sway, fy - fh);
+        fGrad.addColorStop(0, 'rgba(255, 80, 10, 0.92)');
+        fGrad.addColorStop(0.45, 'rgba(255, 175, 45, 0.85)');
+        fGrad.addColorStop(0.85, 'rgba(255, 245, 195, 0.6)');
+        fGrad.addColorStop(1, 'rgba(255, 200, 90, 0)');
+
+        ctx.fillStyle = fGrad;
+        ctx.beginPath();
+        ctx.moveTo(fx - 4.5, fy + 3);
+        ctx.quadraticCurveTo(fx - 3 + sway * 0.4, fy - fh * 0.55, fx + sway, fy - fh);
+        ctx.quadraticCurveTo(fx + 3 + sway * 0.4, fy - fh * 0.55, fx + 4.5, fy + 3);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Spawn crumbling flakes, sparks, and rising smoke along active jagged front
+      const samplePt = visibleEdge[Math.floor(Math.random() * visibleEdge.length)];
+      const sx = PAD_X + samplePt.x;
+      const sy = PAD_TOP + samplePt.y;
+      if (Math.random() < 0.78) spawnSmoke(sx, sy - 4, 1);
+      if (Math.random() < 0.85) spawnFlake(sx, sy, burnSign);
+      if (Math.random() < 0.72) spawnSpark(sx, sy);
+    }
+
+    function frame(ts) {
+      rafId = null;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      const timeSec = ts / 1000;
+
+      syncCanvasSize();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+
+      if (mode === 'hover') {
+        const isRtl = document.documentElement.dir === 'rtl';
+        const sx = PAD_X + (isRtl ? 4 : btnW - 4);
+        const sy = PAD_TOP + btnH * 0.5;
+        if (Math.random() < 0.25) spawnSmoke(sx, sy - 6, 0.6);
+        if (Math.random() < 0.18) spawnSpark(sx, sy);
+
+        // Subtle glowing corner spark
+        const g = ctx.createRadialGradient(sx, sy, 1, sx, sy, 14);
+        g.addColorStop(0, 'rgba(255, 235, 175, 0.95)');
+        g.addColorStop(0.4, 'rgba(255, 110, 20, 0.65)');
+        g.addColorStop(1, 'rgba(255, 80, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 14, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (mode === 'burning') {
+        const elapsed = ts - burnStart;
+        const burnP = Math.min(1, elapsed / BURN_DURATION);
+
+        if (burnP < 1) {
+          drawFlameEdgeAndClip(burnP, timeSec);
+        } else {
+          btn.classList.add('is-burned');
+          btn.style.clipPath = 'polygon(0 0, 0 0, 0 0)';
+        }
+
+        if (elapsed >= BURN_DURATION + TAIL_DURATION && !navigated) {
+          navigated = true;
+          mode = 'done';
+          window.location.href = btn.getAttribute('href') || 'products.html';
+          return;
+        }
+      }
+
+      updateAndDrawParticles(dt, timeSec);
+
+      if (mode === 'hover' || mode === 'burning' || smokes.length || flakes.length || sparks.length) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        lastTs = 0;
+      }
+    }
+
+    function ensureLoop() {
+      if (!rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function resetBurn() {
+      mode = 'idle';
+      navigated = false;
+      burnStart = 0;
+      smokes.length = 0;
+      flakes.length = 0;
+      sparks.length = 0;
+      btn.classList.remove('is-burning', 'is-burned');
+      btn.style.clipPath = '';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    btn.addEventListener('mouseenter', () => {
+      if (mode === 'idle') {
+        mode = 'hover';
+        ensureLoop();
+      }
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      if (mode === 'hover') {
+        mode = 'idle';
+      }
+    });
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (mode === 'burning') {
+        if (!navigated) {
+          navigated = true;
+          window.location.href = btn.getAttribute('href') || 'products.html';
+        }
+        return;
+      }
+      mode = 'burning';
+      syncCanvasSize();
+      burnStart = performance.now();
+      btn.classList.add('is-burning');
+      const isRtl = document.documentElement.dir === 'rtl';
+      const igniteX = PAD_X + (isRtl ? 4 : btnW - 4);
+      for (let i = 0; i < 10; i++) {
+        spawnSpark(igniteX, PAD_TOP + Math.random() * btnH);
+        spawnSmoke(igniteX, PAD_TOP + Math.random() * btnH, 1);
+      }
+      ensureLoop();
+    });
+
+    window.addEventListener('pageshow', () => {
+      resetBurn();
     });
   }
 
@@ -976,19 +1382,17 @@
       const arc = Math.sin(smoothProgress * Math.PI);
       const yawWave = Math.sin(smoothProgress * Math.PI * 2);
 
-      const scale = 1.0 + arc * 0.08;
-      const rotX = arc * 3.6 + smoothMouseY * -1.8;
-      const rotY = yawWave * 2.8 + smoothMouseX * 2.4;
-      const translateZ = arc * 26;
-      const translateY = arc * -8;
+      const scale = 1.0 + arc * 0.05;
+      const rotX = arc * 2.8 + smoothMouseY * -1.4;
+      const rotY = yawWave * 2.2 + smoothMouseX * 2.0;
+      const translateY = arc * -6;
 
-      stageEl.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      stageEl.style.transform = `perspective(1200px) translate3d(0, ${translateY.toFixed(2)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
 
       if (contentEl) {
-        const textY = arc * -18;
-        const textZ = 40 + arc * 26;
-        const textScale = 1 + arc * 0.03;
-        contentEl.style.transform = `translate3d(${(smoothMouseX * -10).toFixed(2)}px, ${textY.toFixed(2)}px, ${textZ.toFixed(2)}px) scale(${textScale.toFixed(4)})`;
+        const textY = arc * -16;
+        const textScale = 1 + arc * 0.025;
+        contentEl.style.transform = `translate3d(${(smoothMouseX * -10).toFixed(2)}px, ${textY.toFixed(2)}px, 0) scale(${textScale.toFixed(4)})`;
         contentEl.style.opacity = '1';
       }
 
