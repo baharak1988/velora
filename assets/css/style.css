@@ -1295,6 +1295,16 @@ body[data-page="home"] .site-header.is-hero-transparent .site-header__bar {
   border-top: 1px solid rgba(235, 211, 184, 0.9);
   border-bottom: 1px solid rgba(235, 211, 184, 0.9);
 }
+.trust-strip .grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 0.85rem;
+}
+@media (min-width: 1024px) {
+  .trust-strip .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
 .trust-item {
   display: flex;
   flex-direction: column;
